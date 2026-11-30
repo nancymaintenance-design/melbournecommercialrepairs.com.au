@@ -16,12 +16,19 @@ function initialiseAnalytics(productionOrigin, id, pageLocation, allowedValues) 
 
  const canonical = new URL(pageLocation);
  if (location.pathname !== canonical.pathname) return;
+ const campaignKeys = new Set([
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_source_platform',
+  'utm_content', 'utm_term', 'utm_creative_format', 'utm_marketing_tactic'
+ ]);
  const seen = new Set();
  for (const [key, value] of new URLSearchParams(location.search)) {
   if (seen.has(key)) return;
   seen.add(key);
   if (key === 'lang') {
    if ((value !== 'en' && value !== 'zh') || value !== canonical.searchParams.get('lang')) return;
+  } else if (campaignKeys.has(key)) {
+   // Count valid campaign landings, but keep all campaign values out of the tag.
+   if (!/^[\p{L}\p{N} ._-]{1,128}$/u.test(value) || !value.trim()) return;
   } else if (!Object.hasOwn(allowedValues, key) || !allowedValues[key].includes(value)) return;
  }
 

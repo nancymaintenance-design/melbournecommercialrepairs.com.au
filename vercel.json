@@ -8,9 +8,9 @@
     }
   },
   "routes": [
-    { "src": "^/_ellisl10n(?:/.*)?$", "status": 404 },
-    { "src": "^/content/machine-discovery\\.cjs$", "status": 404 },
-    { "src": "^/scripts/indexnow\\.cjs$", "status": 404 },
+    { "src": "^/(?:_ellisl10n|content|docs|scripts|tests|region-preview)(?:/.*)?$", "status": 404 },
+    { "src": "^/(?:[^/]+\\.(?:cjs|md)|build-region-v2\\.mjs|package(?:-lock)?\\.json|business\\.json)(?:/)?$", "status": 404 },
+    { "src": "^/vendor/[^/]+/(?:(?:docs|source-styles)(?:/.*)?|[^/]+\\.md)$", "status": 404 },
     { "src": "^/api/normalize-page(?:/.*)?$", "status": 404 },
     {
       "src": "^(/(?:index\\.html|(?:about|contact|faq|privacy|(?:services|sectors|insights|areas/melbourne)(?:/[a-z-]+)?)(?:/index\\.html|/)?)?)$",

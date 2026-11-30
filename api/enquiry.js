@@ -31,19 +31,16 @@ function validate(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw invalid();
   if (body.website) throw invalid();
   const data = Object.fromEntries([['name', 100, true], ['phone', 50], ['email', 150, true], ['address', 250], ['details', 3000, true], ['region', 100], ['area', 100], ['service', 5, true], ['sector', 2], ['requestId', 36, true]].map(([key, max, required]) => [key, field(body, key, max, required)]));
+  data.language = Object.hasOwn(body, 'language') ? body.language : 'en';
+  if (data.language !== 'en' && data.language !== 'zh') throw invalid();
   if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(data.email) || !/^(?:[0-9]|1[01]|multi)$/.test(data.service) || !/^(?:[0-7])?$/.test(data.sector) || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(data.requestId)) throw invalid();
   if (!Array.isArray(body.photos) || body.photos.length > MAX_PHOTOS) throw invalid('invalid_photos');
   data.photos = body.photos.map(photoAttachment);
   if (data.photos.reduce((sum, photo) => sum + photo.bytes, 0) > MAX_PHOTO_BYTES) throw invalid('invalid_photos');
   return data;
 }
-function confirmationMail(email, from, { origin, referer }) {
-  let english = false;
-  try {
-    const page = new URL(referer);
-    english = page.origin === origin && /^\/contact(?:\/index\.html|\/)?$/.test(page.pathname) &&
-      page.searchParams.get('lang') === 'en';
-  } catch { /* The site defaults to Chinese when the page language is unavailable. */ }
+function confirmationMail(email, from, language) {
+  const english = language === 'en';
   const phone = business.telephoneDisplay;
   return {
     from, to: [email], reply_to: business.email,
@@ -111,7 +108,7 @@ function createHandler({ env = process.env, fetch: send = globalThis.fetch } = {
       event: 'enquiry.receipt_failed', requestId: data.requestId, reason, status
     }));
     try {
-      const receipt = confirmationMail(data.email, env.RESEND_FROM, req.headers);
+      const receipt = confirmationMail(data.email, env.RESEND_FROM, data.language);
       const response = await sendMail(receipt, `ellis-enquiry-receipt/${idempotency}`, 5000);
       if (!response.ok) logReceiptFailure('provider_rejected', response.status);
       else if (!(await response.json())?.id) logReceiptFailure('invalid_provider_response');

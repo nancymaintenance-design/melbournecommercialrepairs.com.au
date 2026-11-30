@@ -104,6 +104,10 @@ function structuredData(schema, nodes, route, language) {
 function render(source, route, language) {
  source = source.replace(/<button([^>]*\bid="language-switch"[^>]*)>([\s\S]*?)<\/button>/, '<a$1 data-language-switch>$2</a>');
  const english = language === 'en';
+ if (english && route === '/contact/') {
+  source = source.replace(/<noscript id="contact-form-fallback">[\s\S]*?<\/noscript>/,
+   () => require('./content/contact-page.cjs').noScript(language));
+ }
  if (english && route === '/') {
   const selector = nodesOf(source).find(node => attr(node, 'id') === 'property-selector');
   const {startOffset, endOffset} = selector.sourceCodeLocation;

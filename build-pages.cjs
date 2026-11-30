@@ -131,6 +131,15 @@ if(!home.includes('area-theatre.css'))home=home.replace('</head>','<link rel="st
 if(!home.includes('area-theatre.js'))home=home.replace('</head>','<script src="area-theatre.js" defer></script></head>');
 home=home.replace(/<link\b[^>]*href="\/?(?:home-location|navigation-refinement|readability-refinement)\.css(?:\?[^\"]*)?"[^>]*>/g,'').replace('</head>','<link rel="stylesheet" href="/navigation-refinement.css"><link rel="stylesheet" href="/readability-refinement.css"></head>');
 home=withHomeSceneImages(home.replace(/<script[^>]*src="\/?stage-images\.js[^"]*"[^>]*><\/script>/g,'').replace(/(<script\b[^>]*src="\/?scene-visual\.js(?:\?[^"]*)?"[^>]*>)/,stageScript+'$1'));
+// Select the existing sticky layout before the homepage has painted. The
+// deferred controller still owns the timeline and all interactive states.
+const openingLayout = '<script id="opening-layout">(function(){' +
+ 'if(window.innerHeight<720||!window.matchMedia||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;' +
+ 'document.body.classList.add("motion-ready");' +
+ 'document.addEventListener("DOMContentLoaded",function(){if(!window.EllisMotion)document.body.classList.remove("motion-ready");},{once:true});' +
+ '})();</script>';
+home=home.replace(/<script id="opening-layout">[\s\S]*?<\/script>/g,'')
+ .replace(/<body\b[^>]*>/,tag=>tag+openingLayout);
 fs.writeFileSync(path.join(root,'index.html'),versionAssets(home.replace('</head>','<link rel="stylesheet" href="/footer-brand.css"></head>'),root));
 console.log('Built detail and index pages, including '+technicalNotes.articles.length+' technical notes.');
 

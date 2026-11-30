@@ -64,6 +64,23 @@ assert.equal(page('/contact/?lang=en', '/contact/?lang=en', {framed:true}), null
 assert.equal(page('/contact/?lang=en', '/contact/?lang=en', {referrer:'https://example.com/?email=PRIVATE'}), null);
 assert.equal(page('/contact/?lang=en', '/contact/?lang=en', {referrer:'https://example.com/'}).pageReferrer, 'https://example.com');
 assert(page('/contact/?service=roofing-waterproofing&lang=en&area=cbd-inner#contact-enquiry-form', '/contact/?lang=en'));
+for (const language of ['en', 'zh']) {
+ const campaign = '&utm_source=newsletter&utm_medium=email&utm_campaign=' + encodeURIComponent('商业维护 Autumn 2026');
+ for (const [path, service] of [['/', ''], ['/contact/', '&service=roofing-waterproofing']]) {
+  const canonical = path + '?lang=' + language;
+  const view = page(canonical + service + campaign, canonical);
+  assert(view, 'a valid tagged landing starts one canonical view');
+  assert.equal(view.pageLocation, origin + canonical);
+  assert.doesNotMatch(JSON.stringify(view), /utm_|newsletter|Autumn|roofing-waterproofing/);
+ }
+}
+for (const query of [
+ 'utm_campaign=',
+ 'utm_content=person%40example.com',
+ 'utm_source=newsletter&utm_source=other',
+ 'utm_source=newsletter&q=PRIVATE_QUERY',
+ 'utm_source=newsletter&unrecognised=1'
+]) assert.equal(page('/?lang=en&' + query, '/?lang=en'), null, query);
 
 const childSource = fs.readFileSync(require.resolve('../analytics-frame.html'), 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 const parent = {};

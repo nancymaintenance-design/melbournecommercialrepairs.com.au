@@ -15,7 +15,9 @@
 .showcase-card:hover{box-shadow:0 15px 25px #10142a30}.showcase-card:focus-visible{outline:4px solid #1424ff;z-index:15}
 .showcase-surface{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--card-color);border:1px solid #ffffffa0;overflow:hidden}
 .showcase-media{position:absolute;inset:0 0 90px;border-radius:32px 32px 0 0;overflow:hidden;translate:0 calc((1 - var(--showcase-p))*-12px);pointer-events:none}
-.showcase-media>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48%;transform:scale(calc(1.04 + (1 - var(--showcase-p))*.04))}
+.showcase-media>img,.showcase-media>noscript>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48%;transform:scale(calc(1.04 + (1 - var(--showcase-p))*.04))}
+.showcase-media>noscript:has(img){display:contents}
+.showcase-media img[data-showcase-src]{display:none}
 .showcase-copy{position:absolute;inset:auto 0 0;padding:17px 48px 20px 19px;min-height:96px;z-index:3;border-radius:0 0 32px 32px;background:var(--card-color);transform:translateY(calc((1 - var(--showcase-p))*5px));pointer-events:none}
 .showcase-copy h3{display:flex;align-items:flex-start;gap:7px;color:inherit;font-size:clamp(15px,1.55vw,25px);font-weight:900;line-height:1.25;letter-spacing:-.045em;margin:0 0 7px;word-break:normal;overflow-wrap:anywhere}
 .showcase-copy p{font-size:clamp(10px,.95vw,14px);line-height:1.45;margin:0;color:inherit}.showcase-number{white-space:nowrap}

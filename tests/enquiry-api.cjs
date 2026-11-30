@@ -37,22 +37,26 @@ test('sends original enquiry to Ellis, then a private receipt to the validated c
   assert.deepEqual(receipt.to, [body.email]);
   assert.equal(receipt.from, mail.from);
   assert.equal(receipt.reply_to, 'melbournecommercialrepairs.au@outlook.com');
-  assert.match(receipt.subject, /我们已收到您的项目咨询/);
+  assert.match(receipt.subject, /We’ve received your enquiry/);
   assert.match(receipt.text, /0450666876/);
   assert.doesNotMatch(calls[1].body, /private project text|site.png|attacker@example.com/);
   assert.equal(receipt.attachments, undefined);
   assert.deepEqual(res.body, { ok: true });
 });
-test('takes receipt language from the same-origin contact URL', async () => {
-  for (const [referer, expected] of [
-    [origin + '/contact/?lang=en&service=multi', /We’ve received your enquiry/],
-    [origin + '/contact/?lang=zh', /我们已收到/],
-    ['https://example.com/contact/?lang=en', /我们已收到/]
+test('takes receipt language from the validated request body even with an origin-only referrer', async () => {
+  for (const [language, expected] of [
+    ['en', /We’ve received your enquiry/],
+    ['zh', /我们已收到/]
   ]) {
     const { run, calls } = setup();
-    assert.equal((await run(valid(), { headers: { referer } })).statusCode, 200);
+    assert.equal((await run({...valid(), language}, { headers: { referer: origin + '/' } })).statusCode, 200);
     assert.match(JSON.parse(calls[1].body).subject, expected);
   }
+});
+test('rejects an invalid explicit receipt language without sending either mail', async () => {
+  const { run, calls } = setup();
+  assert.equal((await run({...valid(), language: 'invalid'})).statusCode, 400);
+  assert.equal(calls.length, 0);
 });
 test('does not attempt the receipt until the owner acceptance has been confirmed', async () => {
   let ownerReached;
