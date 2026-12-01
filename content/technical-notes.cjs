@@ -156,6 +156,11 @@ const articles = [
  },
  {
   slug:'commercial-water-ingress',category:'urgent',image:noteArt('wet-floor'),colour:'lime',
+  verificationService:{
+   slug:'roofing-waterproofing',
+   prompt:['雨水来自屋面时','For roof-related rain entry'],
+   anchor:['屋面漏水维修','Roof leak repairs']
+  },
   title:['商业场所进水：\n临时控制与恢复边界','Water ingress at commercial premises:\nContainment and recovery'],
   summary:['我们先区分人员风险、进水来源和受影响范围，再将临时控制、专业检查与恢复营业分开记录。','We separate risks to people, the water source and the affected area, then record containment, specialist checks and reopening as distinct stages.'],
   keywords:[['进水范围','Affected extent'],['电气检查','Electrical clearance'],['重新开放','Reopening']],

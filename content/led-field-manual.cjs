@@ -129,12 +129,16 @@ function detail(article, ui) {
    ${article.methods.map(([name,body],index)=>`<div>${text('dt',name)}<dd>${text('p',body)}${methodVisual(index)}</dd></div>`).join('')}
   </dl>`;
   const recordRows = topic?.record || record;
+  const serviceContext = article.verificationService;
+  const verificationServiceLink = serviceContext
+   ? link('/services/' + serviceContext.slug + '/',serviceContext.anchor)
+   : link(service,serviceName(article.primary));
   const verification = `${title(3)}<div class="led-record-panel">
    ${text('p',['验收记录项目','What we record at handover'],'led-record-label')}
    <dl>${recordRows.map(([key,value])=>`<div>${text('dt',key)}${text('dd',value)}</div>`).join('')}</dl>
    ${paragraphs(article.verification)}
    ${followUp?'<p class="led-context">'+text('span',['维护预算与进场协调','Maintenance budgets and access'])+' '+link(followUp.route,followUp.title.map(s=>s.replaceAll('\n',' ')))+'</p>':''}
-   <p class="led-context">${text('span',['对应服务','Related service'])} ${link(service,serviceName(article.primary))}</p>
+   <p class="led-context">${text('span',serviceContext?.prompt || ['对应服务','Related service'])} ${verificationServiceLink}</p>
   </div>`;
   return [mechanism,evidence,methods,verification].map((body,index)=>chapter(index,body)).join('');
  }
