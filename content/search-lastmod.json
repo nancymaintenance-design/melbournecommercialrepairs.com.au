@@ -72,8 +72,8 @@
     "date": "2026-11-25"
   },
   "/insights/commercial-repair-scope-and-budget/": {
-    "hash": "cb792d4983a85203a7b75f4f9acbaa5701e7941582896a1f5ff97945d561bf92",
-    "date": "2026-11-21T07:45:31Z"
+    "hash": "d7552406e40a00dcd388efe6dfd64f4747a8bbe029c3842eda52f53e21aa7655",
+    "date": "2026-12-07"
   },
   "/insights/commercial-storm-make-safe/": {
     "hash": "176e9b5846d5a252e6f28b9319153453ef96b8b876962dbd62b93ef70f8e5c59",
@@ -160,7 +160,7 @@
     "date": "2026-11-25"
   },
   "/insights/resilient-floor-moisture/": {
-    "hash": "4a5f6642343878f7a508b172afedc6f887d48bcd1174a3f41f4fb176d89e39f6",
+    "hash": "5e6f33b52d1400f8d138c54fa2d001324708075be5e5eb300f9f42c4473dd870",
     "date": "2026-12-07"
   },
   "/insights/signage-make-good/": {
@@ -192,11 +192,11 @@
     "date": "2026-12-07"
   },
   "/sectors/education-community/": {
-    "hash": "aa2576ef42e441ff5c7222f9eecf4cce75c522333280c24736624b3c2faead9e",
+    "hash": "56cff4d98390eae546ff3667bee776c350a0c2b75c13a44ad77d3bc94e2ff0f3",
     "date": "2026-12-07"
   },
   "/sectors/hospitality/": {
-    "hash": "245c4b00f29a6e66e91beeb6750a25ff28189b4305c3aa35410ce9defb881dbc",
+    "hash": "3de3df9d82a30959abdc54dcdaded4adf7654a7d1cb885ba1b0b533c61543db5",
     "date": "2026-12-07"
   },
   "/sectors/": {
@@ -212,19 +212,19 @@
     "date": "2026-12-07"
   },
   "/sectors/offices/": {
-    "hash": "721dfdae94a6127b573b495d3cda306056149fce0bd170e1ea2b07880f752807",
+    "hash": "bd3e6417581a529e6d8702f643d4f3ea48240938d9359f992d35a97147d0e108",
     "date": "2026-12-07"
   },
   "/sectors/retail-shopping-centres/": {
-    "hash": "dd55f721cb16091c88ce0cd4e4a6a095ca68d1f3f5d985e210e8c8cfc99f8079",
+    "hash": "35f94b156503c4a988ddaf535482b906a13c57c0bfdc39caf03be4644f6cc471",
     "date": "2026-12-07"
   },
   "/sectors/warehouses-logistics/": {
-    "hash": "20eafaf26011b6bab2994b1aa06c727cbf7b0f57ecbfefef3ef61f97c2ffade4",
+    "hash": "eb393612b4d1f5dca5bcc6bf147626c94b0f4ea76245dbf60930bb5d2320a6de",
     "date": "2026-12-07"
   },
   "/services/building-maintenance/": {
-    "hash": "9b0a575dd0124ab17636d722c74038ff6b817a0ec6e9bb1f9756571703b77448",
+    "hash": "c88633e9c72a64927e9931b70dfe4772549ec4711ec414a09f3c608e3da9a33e",
     "date": "2026-12-07"
   },
   "/services/car-parks-external-works/": {
@@ -248,7 +248,7 @@
     "date": "2026-11-21T06:21:02Z"
   },
   "/services/fit-outs-make-good/": {
-    "hash": "224edbb3b01901a8b23a373f8e4b1e28e9b1ce753826dc6af3b04344bf023cb3",
+    "hash": "312dc0ef8ac29ba9256675d1dfaf6dd8e2bdd036b2b110eaa80ce33b9ddf16a8",
     "date": "2026-12-07"
   },
   "/services/hvac-building-systems/": {
