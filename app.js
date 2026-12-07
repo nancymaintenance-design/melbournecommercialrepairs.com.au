@@ -104,6 +104,29 @@
     $$('[data-sector]').forEach((button,i) => {button.setAttribute('aria-selected',String(i === index));button.tabIndex = i === index ? 0 : -1;});
     renderSectorDetail();
   }
+  let sectorPhotoObserver;
+  function prepareSectorPhotos(track) {
+    sectorPhotoObserver?.disconnect();
+    const photos = track.querySelectorAll('[data-sector-photo]');
+    const prepare = () => {
+      sectorPhotoObserver?.disconnect();
+      for (const photo of photos) {
+        const base = '/assets/sectors/' + photo.dataset.sectorPhoto;
+        photo.sizes = '(max-width: 750px) 74vw, (max-width: 1100px) 62vw, 720px';
+        photo.srcset = [480, 768, 1152].map(width => base + '-w' + width + '-v1.webp ' + width + 'w').concat(base + '.webp 1536w').join(', ');
+        photo.src = base + '-w768-v1.webp';
+      }
+    };
+    if (!('IntersectionObserver' in window)) {
+      prepare();
+      return;
+    }
+    const journey = track.closest('.sector-journey') || track;
+    sectorPhotoObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && track.contains(photos[0])) prepare();
+    }, {rootMargin: '750px 0px'});
+    sectorPhotoObserver.observe(journey);
+  }
   function renderSectorFilm() {
     const track = $('#sector-film-track');
     if(!track)return;
@@ -111,14 +134,15 @@
     const showcase=[0,1,3,4];
     const art=[
       '<img class="sector-card-image" src="assets/ellis-architecture.webp" alt="" width="1536" height="1024" loading="lazy">',
-      `<img class="sector-card-image sector-scene-image" src="assets/sectors/retail-shopping-centre.webp" alt="${tr('零售与购物中心概念场景','Retail and shopping centre concept illustration')}" width="1536" height="1024" loading="lazy" decoding="async">`,
-      `<img class="sector-card-image sector-scene-image" src="assets/sectors/warehouse-logistics.webp" alt="${tr('仓库与物流中心概念场景','Warehouse and logistics centre concept illustration')}" width="1536" height="1024" loading="lazy" decoding="async">`,
-      `<img class="sector-card-image sector-scene-image" src="assets/sectors/manufacturing-campus.webp" alt="${tr('制造工厂与工业园区概念场景','Manufacturing and industrial campus concept illustration')}" width="1536" height="1024" loading="lazy" decoding="async">`
+      `<img class="sector-card-image sector-scene-image" data-sector-photo="retail-shopping-centre" alt="${tr('零售与购物中心概念场景','Retail and shopping centre concept illustration')}" width="1536" height="1024" decoding="async">`,
+      `<img class="sector-card-image sector-scene-image" data-sector-photo="warehouse-logistics" alt="${tr('仓库与物流中心概念场景','Warehouse and logistics centre concept illustration')}" width="1536" height="1024" decoding="async">`,
+      `<img class="sector-card-image sector-scene-image" data-sector-photo="manufacturing-campus" alt="${tr('制造工厂与工业园区概念场景','Manufacturing and industrial campus concept illustration')}" width="1536" height="1024" decoding="async">`
     ];
     track.innerHTML=showcase.map((sectorIndex,i)=>{
       const sector=sectors[sectorIndex];
       return `<button class="sector-film-card" data-sector-card="${sectorIndex}" aria-label="${esc(tr('查看','Explore ')+sector[language])}"><div class="sector-card-copy"><span class="sector-card-type">ELLIS / ${codes[i]}</span><h3>${sector[language]}</h3><p>${tr(sector.descZh,sector.descEn)}</p><div class="sector-tags">${tr(sector.tagsZh,sector.tagsEn).slice(0,2).map(tag=>`<span>${tag}</span>`).join('')}</div><span class="sector-card-link"><span>${tr('查看对应服务','EXPLORE THE SERVICES')}</span><span aria-hidden="true">↗</span></span></div><div class="sector-card-visual">${art[i]}<span class="sector-card-code" aria-hidden="true">${codes[i]}</span></div></button>`;
     }).join('');
+    prepareSectorPhotos(track);
     $$('[data-sector-card]').forEach(button=>button.addEventListener('click',()=>{selectSector(Number(button.dataset.sectorCard));$('.sector-selection').scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth',block:'start'});}));
   }
   function renderSectorDetail() {

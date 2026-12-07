@@ -37,6 +37,7 @@
   let sending = false;
   let outcome = '';
   let requestId = crypto.randomUUID();
+  let lastReportedRequestId;
   let lastLanguage = '';
   let preparedPhotos = null;
   const messages = {
@@ -127,6 +128,10 @@
         showStatus(response.status === 429 ? 'rate' : response.status === 400 ? 'fields' : 'failed'); return;
       }
       showStatus('sent');
+      if (lastReportedRequestId !== requestId) {
+        lastReportedRequestId = requestId;
+        document.dispatchEvent(new Event('ellis-enquiry-success'));
+      }
     } catch (error) {
       if (!preparedPhotos) { preparedPhotos = null; showStatus('photo'); }
       else showStatus('failed');

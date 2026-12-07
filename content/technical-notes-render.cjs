@@ -31,7 +31,8 @@ const filters = {
 };
 const serviceArticleSet = new Set(serviceArticles);
 const servicesToArticles = Object.fromEntries(serviceSlugs.map(slug=>[slug,articles
- .filter(a=>a.primary===slug || (a.secondary===slug && serviceArticleSet.has(a)))
+ .filter(a=>a.primary===slug || (serviceArticleSet.has(a) &&
+  (a.secondary===slug || a.methods?.some(([, , scope])=>scope?.slug===slug))))
  .sort((a,b)=>Number(b.primary===slug)-Number(a.primary===slug))]));
 
 const stageImage = (src, eager=false) => eager

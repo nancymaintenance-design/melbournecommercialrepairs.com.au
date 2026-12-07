@@ -124,7 +124,9 @@
         "question": "Can you schedule repairs around our business hours?",
         "answer": "We quote floor repairs around the affected area, substrate condition, equipment access and available downtime. For staged work, we agree on work zones and when each can reopen."
       }
-    ]
+    ],
+    "handoverIntro": "We record what was repaired and checked in each work zone, and which areas are ready to reopen.",
+    "accessIntro": "We check affected doors, floors and access routes, then schedule repairs around trading and equipment movements."
   },
   {
     "title": "Roofing, Waterproofing & Building Repairs",
@@ -1505,6 +1507,8 @@
         "question": "How do you check the make-good work is complete?",
         "answer": "We check the handover list room by room and record the wall, floor and fixture work completed, with photos and any follow-up arrangements."
       }
-    ]
+    ],
+    "handoverIntro": "We check each area against the agreed handover scope and record what was retained, removed, repaired and reinstated.",
+    "accessIntro": "We check which finishes the lease allows us to retain and when each area is available for work."
   }
 ]

@@ -48,6 +48,15 @@
     allow_ad_personalization_signals: false
    });
    gtag('event', 'page_view', pageFields);
+   if (view.conversions === true) {
+    window.addEventListener('message', event => {
+     if (event.source !== window.parent || event.origin !== productionOrigin) return;
+     const {kind, name} = event.data || {};
+     if (kind === 'ellis-analytics-event' && (name === 'generate_lead' || name === 'click_to_call')) {
+      gtag('event', name, pageFields);
+     }
+    });
+   }
 
    const script = document.createElement('script');
    script.async = true;

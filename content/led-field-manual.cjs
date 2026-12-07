@@ -125,8 +125,11 @@ function detail(article, ui) {
    ? `<figure class="led-scene led-scene-method field-topic-method">${image(topic.methods[index])}
      <figcaption>${text('span',['方法场景示意','Illustrative repair scene'])}</figcaption></figure>`
    : index ? scene('single','method') : methodArt;
+  const methodCopy = (body, scope) => scope
+   ? `<p>${text('span',body)} ${text('span',scope.lead)}<span class="led-context">${link('/services/'+scope.slug+'/',scope.anchor,'','')}</span>${text('span',scope.end)}</p>`
+   : text('p',body);
   const methods = `${title(2)}<dl class="led-methods">
-   ${article.methods.map(([name,body],index)=>`<div>${text('dt',name)}<dd>${text('p',body)}${methodVisual(index)}</dd></div>`).join('')}
+   ${article.methods.map(([name,body,scope],index)=>`<div>${text('dt',name)}<dd>${methodCopy(body,scope)}${methodVisual(index)}</dd></div>`).join('')}
   </dl>`;
   const recordRows = topic?.record || record;
   const serviceContext = article.verificationService;

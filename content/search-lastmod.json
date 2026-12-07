@@ -16,12 +16,12 @@
     "date": "2026-11-21T06:03:48Z"
   },
   "/areas/melbourne/cbd-inner/": {
-    "hash": "4e58cdc96d0475348198534eb5eea87d65e886b61b2891851c18e44a722f92f4",
-    "date": "2026-11-25"
+    "hash": "04448707a679e7410b1a026ccbe7ac125def3f4cd0215b66c63410a219f948c7",
+    "date": "2026-12-07"
   },
   "/areas/melbourne/eastern/": {
-    "hash": "a7691eb2ff505daa2d18073939d5d5d9ca3abcde4db47fe0773fb5e6341b8caa",
-    "date": "2026-11-25"
+    "hash": "e4d747891af2eed796eb618ae8a0c300ab334a4d59abd05ee984d69af9c58614",
+    "date": "2026-12-07"
   },
   "/areas/melbourne/frankston-mornington-peninsula/": {
     "hash": "43383d05b79ef11e96528997487731832b79c9cdb6da6b93b5342f474cf43577",
@@ -40,16 +40,16 @@
     "date": "2026-11-25"
   },
   "/areas/melbourne/northern/": {
-    "hash": "cbc3d01c02b3a9cbd9605f96b988121ac55c0bf886a335bbf1281771f8d58b0f",
-    "date": "2026-11-25"
+    "hash": "e6a9b4366da89652a8d55ac1b7a4bf988a8179def91188580016aee2e3989ec3",
+    "date": "2026-12-07"
   },
   "/areas/melbourne/south-east/": {
-    "hash": "3fb6da0880720a610a98f1ae356b54547f48e8e5430c5ca32a2fffe92b7c0e71",
-    "date": "2026-11-25"
+    "hash": "115fc230473e2851cf8cdf07cf1fbb823dea2e93e29e158a1fd9ff9c5da12383",
+    "date": "2026-12-07"
   },
   "/areas/melbourne/western/": {
-    "hash": "a479c3f72a2c88e0db9d39a808e86b79c11d8721ab9220aaba1efe0d5ac2c6ee",
-    "date": "2026-11-25"
+    "hash": "77df0bac0c1bc353d226f8105dd81dfa998b6040dc180dcc0d629b98c4a22575",
+    "date": "2026-12-07"
   },
   "/contact/": {
     "hash": "b30104448f7657b057706bb58ac6ac98fb4f55c181fd6b8e05c79b4ce004785d",
@@ -84,8 +84,8 @@
     "date": "2026-11-21T06:03:48Z"
   },
   "/insights/concrete-spalling-corrosion/": {
-    "hash": "aed0586a01a07d489a5e073d6e46bbc3f60440799d2d0463336f6a158ff4c8bf",
-    "date": "2026-11-21T06:03:48Z"
+    "hash": "5baaf645d896de5971801fca0b962944a64480a01f8bf6af48ff1b433a639d16",
+    "date": "2026-12-07"
   },
   "/insights/doors-hardware-latching/": {
     "hash": "ceb925e4250a5235c1353410ad3ddc4d5d29ac9333cdced88e5b125c7a8e6c58",
@@ -160,8 +160,8 @@
     "date": "2026-11-25"
   },
   "/insights/resilient-floor-moisture/": {
-    "hash": "b3a1968228d069ca5593e93ca160f9daaff40387f7cd31cc61c897b8a136f5f7",
-    "date": "2026-11-25"
+    "hash": "4a5f6642343878f7a508b172afedc6f887d48bcd1174a3f41f4fb176d89e39f6",
+    "date": "2026-12-07"
   },
   "/insights/signage-make-good/": {
     "hash": "fb375e7cbdc29a842aceca17d05ab79cafa4151005be739ae5e7f318376d45f1",
@@ -188,44 +188,44 @@
     "date": "2026-11-21T04:57:02Z"
   },
   "/sectors/commercial-common-areas/": {
-    "hash": "b237a7ae38fe4ad5bc193130ca161a049ea72cb7cdf8e2de468f7ca5dce2db3d",
-    "date": "2026-11-25"
+    "hash": "67e8589d9dd98c749723de29e8019e5856dada0704706f8b36feb2b08f446b0a",
+    "date": "2026-12-07"
   },
   "/sectors/education-community/": {
-    "hash": "dba5f767e79319b54281da93ce656728a0bfcea23eb7efec4311a71eb1321e20",
-    "date": "2026-11-25"
+    "hash": "aa2576ef42e441ff5c7222f9eecf4cce75c522333280c24736624b3c2faead9e",
+    "date": "2026-12-07"
   },
   "/sectors/hospitality/": {
-    "hash": "414c57bd15098b49413ac47d217602358faed4e6c1e1585fecfa362960121e00",
-    "date": "2026-11-25"
+    "hash": "245c4b00f29a6e66e91beeb6750a25ff28189b4305c3aa35410ce9defb881dbc",
+    "date": "2026-12-07"
   },
   "/sectors/": {
     "hash": "b2939f34b87e3ee1db37324f734ffed249ac6305134fa5961f5ed3ba4c0c08a7",
     "date": "2026-11-25"
   },
   "/sectors/industrial-business-parks/": {
-    "hash": "50e369f08ff06b046709478d3bb28939dc0fc54415ce7ff5493814786d0801dc",
-    "date": "2026-11-20T07:24:06Z"
+    "hash": "a0290d6146233a3eee3e5b2cd6a88389c2a0f5a7670dce560e8d162a8d942961",
+    "date": "2026-12-07"
   },
   "/sectors/medical-health/": {
-    "hash": "d3dcdb9b6ddd8f8f98679c6bd533552d5029056bfdd0fd0db84a803555322a65",
-    "date": "2026-11-25"
+    "hash": "969d0d20f95ee431c598fbfc455a2af0281eda19afef401a53b0a014791929b7",
+    "date": "2026-12-07"
   },
   "/sectors/offices/": {
-    "hash": "f3f2703dc58c63f94ba2839d2452eea89afeb239ff0e58a95fb117d21cfb78f1",
-    "date": "2026-11-25"
+    "hash": "721dfdae94a6127b573b495d3cda306056149fce0bd170e1ea2b07880f752807",
+    "date": "2026-12-07"
   },
   "/sectors/retail-shopping-centres/": {
-    "hash": "4ada90adce8778df819f9aae9e33582e16ffdf109e4491a39e1407924ea7ed6f",
-    "date": "2026-11-21T05:42:42Z"
+    "hash": "dd55f721cb16091c88ce0cd4e4a6a095ca68d1f3f5d985e210e8c8cfc99f8079",
+    "date": "2026-12-07"
   },
   "/sectors/warehouses-logistics/": {
-    "hash": "34d8166b381fd3c39b251b5912bd750ea77bbdaa429c9459059c38d8ed2c838c",
-    "date": "2026-11-20T07:24:06Z"
+    "hash": "20eafaf26011b6bab2994b1aa06c727cbf7b0f57ecbfefef3ef61f97c2ffade4",
+    "date": "2026-12-07"
   },
   "/services/building-maintenance/": {
-    "hash": "29443c221ed8e274db3f58cbd8cba01847786e2952b9bc91db37eedf4f671857",
-    "date": "2026-11-25"
+    "hash": "9b0a575dd0124ab17636d722c74038ff6b817a0ec6e9bb1f9756571703b77448",
+    "date": "2026-12-07"
   },
   "/services/car-parks-external-works/": {
     "hash": "e4252cf623516cf8da57afb17971b57ed8d8e4c6688cd992ef529f47ed0d204f",
@@ -248,8 +248,8 @@
     "date": "2026-11-21T06:21:02Z"
   },
   "/services/fit-outs-make-good/": {
-    "hash": "9e3bfb7cd6e3fe70ee648ec5e61836edc7d2226605058c8b12370c053ec2731c",
-    "date": "2026-11-25"
+    "hash": "224edbb3b01901a8b23a373f8e4b1e28e9b1ce753826dc6af3b04344bf023cb3",
+    "date": "2026-12-07"
   },
   "/services/hvac-building-systems/": {
     "hash": "2d8d40807fbc7526f2006f4fc8439272774f282f43c9aa9a4c7dc4e88b5b5ce5",

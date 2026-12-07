@@ -168,7 +168,7 @@ module.exports = [
   related:['doors-hardware-latching','uneven-hvac-zones']
  },
  {
-  slug:'resilient-floor-moisture',category:'floors',image:'/assets/news-technical/resilient-floor.webp',colour:'pink',
+  slug:'resilient-floor-moisture',category:'floors',primary:'building-maintenance',image:'/assets/news-technical/resilient-floor.webp',colour:'pink',
   verificationService:{slug:'building-maintenance',prompt:['局部起边或接缝脱开时','For lifted edges or open seams'],anchor:['商业卷材地板维修','Commercial vinyl floor repairs']},
   title:['PVC 地板起翘或鼓泡：基层潮气与粘结问题','Vinyl Flooring Lifting or Bubbling: Moisture and Bonding Issues'],
   summary:['起翘或气泡背后可能是基层湿度、污染、胶层失黏或尺寸变化。我们先判断失效发生在哪一层。','Bubbles or lifted edges may reflect moisture, contamination, loss of bond or movement. We first identify the layer where the installation has failed.'],
@@ -183,8 +183,8 @@ module.exports = [
    [['胶层与地板脱开','Adhesive separates from the covering'],['界面污染或粘接条件不符','Contamination or unsuitable bonding conditions'],['我们保留破坏两面的照片并核对安装记录。','We photograph both surfaces and check installation records.']]
   ],
   methods:[
-   [['局部重铺前验证基层','Verify the substrate for local replacement'],['这种做法适用于原因范围明确且测试符合所用地材系统的情况。我们先处理障碍、验证基层再更换。','We use for an isolated cause where tests meet the selected floor system’s limits. We address the defect and verify the substrate before replacement.']],
-   [['恢复整个受影响系统','Restore the affected floor system'],['发现持续进水、广泛粘接失效或基层损伤时，先处理来源并决定干燥或重做范围。','Where water is active or bond or slab condition is affected more widely, we address the source before deciding the drying or replacement area.']]
+   [['局部重铺前验证基层','Verify the substrate for local replacement'],['我们先处理原因并核对基层，再局部换铺 PVC 卷材。营业期间分区施工，逐区确认何时可以重开。','We fix the cause and check the substrate before patching sheet vinyl. We stage repairs around trading and check each zone before it reopens.']],
+   [['恢复整个受影响系统','Restore the affected floor system'],['持续进水、广泛脱粘或基层损伤时，我们先处理原因，再确定干燥或重做范围。','For ongoing leaks or widespread bond or slab damage, we fix the cause before deciding what to dry or replace.'], {slug:'fit-outs-make-good',lead:['涉及整区换铺或租约交还时，我们按','For whole-area replacement or lease handover, we plan '],anchor:['商业翻新与退租恢复','commercial refurbishment and make good'],end:['的范围安排拆留和验收。',' with you.']}]
   ],
   judgement:{
    heading:["局部补贴前查两面胶层和水分来源","Check both sides of the bond and the moisture source"],

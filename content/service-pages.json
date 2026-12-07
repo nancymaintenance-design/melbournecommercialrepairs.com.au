@@ -180,7 +180,9 @@
       ],
       "layoutDistinctive": "此页作为已确定的基础版本保留。以问题选择器和橙色维修展开面板为核心；后续服务页不重复办公室剖面或同一门五金卡片。",
       "interaction": "问题选择器同步切换对应图片与方案；专业模块按本页布局执行；流程一次入场；图库按指定形式交互。",
-      "detailReferenceImage": "images/01-building-maintenance-detail.png"
+      "detailReferenceImage": "images/01-building-maintenance-detail.png",
+      "handoverIntro": "我们按作业区域记录修复部位、复查结果和可恢复使用的范围。",
+      "accessIntro": "我们核对受影响的门、地面和通道，再避开营业高峰与设备通行时段。"
     },
     {
       "number": "02",
@@ -1772,7 +1774,9 @@
         }
       ],
       "layoutDistinctive": "通过同一空间的阶段变化建立视觉节奏；主视觉为连续场景，内容模块使用保留/拆除/恢复的三种颜色，图库是阶段胶片而非单纯前后滑杆。",
-      "interaction": "切换现状、施工、恢复时，模型保持同一机位，仅改变空间状态；范围清单与阶段同步；图库点击放大对应阶段。"
+      "interaction": "切换现状、施工、恢复时，模型保持同一机位，仅改变空间状态；范围清单与阶段同步；图库点击放大对应阶段。",
+      "handoverIntro": "我们逐区对照约定的交还清单，记录保留、拆除、修补和恢复的结果。",
+      "accessIntro": "我们核对哪些饰面可以保留、哪些需要拆除，并确认各区进场时段。"
     }
   ],
   "business": {

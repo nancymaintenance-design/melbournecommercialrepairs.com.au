@@ -123,7 +123,8 @@ for (const lang of ['zh','en']) {
  for(const slug of serviceSlugs){
   const service=page('/services/'+slug+'/',lang);
   const section=service.find(node=>hasClass(node,'tn-service-notes'));
-  const required = articles.filter(article=>article.primary===slug || (article.secondary===slug && !homeSlugs.has(article.slug)));
+  const required = articles.filter(article=>article.primary===slug || (!homeSlugs.has(article.slug) &&
+   (article.secondary===slug || article.methods?.some(([, , scope])=>scope?.slug===slug))));
   const destinations = urls([...tree(section)]);
   assert.equal(destinations.length,required.length,slug+' article link count');
   for (const article of required) assert(destinations.includes(article.route+'?lang='+lang));
