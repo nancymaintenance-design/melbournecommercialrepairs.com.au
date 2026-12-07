@@ -7,6 +7,7 @@ const artwork = (panel, guide, aside, scenes, methods, record) => ({panel,guide,
 module.exports = [
  {
   slug:'concrete-spalling-corrosion',category:'building',colour:'blue',image:regional('detail-wall-repair'),
+  verificationService:{slug:'building-maintenance',prompt:['安排局部混凝土修复时','For localised concrete repairs'],anchor:['商业建筑与混凝土维修','Commercial building and concrete repairs']},
   title:['混凝土保护层剥落：\n从锈胀到修复边界','Concrete spalling:\nCorrosion and repair limits'],
   summary:['看到掉角、顺筋裂缝或旧补丁边缘松动时，我们先判断病害的范围和落物风险，再区分局部修补与需要扩大调查的情况。','When concrete breaks away, cracks along reinforcement or loosens at an old patch, we map the deterioration and falling-object risk before deciding how far to investigate.'],
   keywords:[['顺筋裂缝','Cracks along bars'],['保护层空鼓','Cover delamination'],['钢筋锈蚀','Reinforcement corrosion']],

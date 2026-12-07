@@ -1,6 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
 const manifest=require('../vendor/ellis-hotspot-kit/source-manifest.json'),hash=s=>crypto.createHash('sha256').update(s).digest('hex');
-for(const [file,expected] of Object.entries(manifest.files))assert.equal(hash(fs.readFileSync(path.join('vendor/ellis-hotspot-kit',file))),expected,'Supplied source unchanged: '+file);
+// The text asset manifest records hashes with LF line endings.
+for(const [file,expected] of Object.entries(manifest.files))assert.equal(hash(fs.readFileSync(path.join('vendor/ellis-hotspot-kit',file),'utf8').replaceAll('\r\n','\n')),expected,'Supplied source unchanged: '+file);
 let options;const host={},fakeApi={select(){},setLanguage(){},close(){},getState(){},destroy(){}};
 const context=vm.createContext({document:{querySelector:()=>host,documentElement:{lang:'en'}},location:{search:'?lang=en',origin:'https://example.test'},URL,URLSearchParams,addEventListener(){},MutationObserver:class{observe(){}disconnect(){}},EllisSectorExplorer:{mount:(root,opts)=>{assert.equal(root,host);options=opts;return fakeApi;}}});context.window=context;
 vm.runInContext(fs.readFileSync('vendor/ellis-hotspot-kit/ellis-sectors.js','utf8'),context);

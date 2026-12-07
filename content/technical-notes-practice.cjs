@@ -169,6 +169,7 @@ module.exports = [
  },
  {
   slug:'resilient-floor-moisture',category:'floors',image:'/assets/news-technical/resilient-floor.webp',colour:'pink',
+  verificationService:{slug:'building-maintenance',prompt:['局部起边或接缝脱开时','For lifted edges or open seams'],anchor:['商业卷材地板维修','Commercial vinyl floor repairs']},
   title:['PVC 地板起翘或鼓泡：基层潮气与粘结问题','Vinyl Flooring Lifting or Bubbling: Moisture and Bonding Issues'],
   summary:['起翘或气泡背后可能是基层湿度、污染、胶层失黏或尺寸变化。我们先判断失效发生在哪一层。','Bubbles or lifted edges may reflect moisture, contamination, loss of bond or movement. We first identify the layer where the installation has failed.'],
   keywords:[['弹性地材','Resilient flooring'],['基层湿度','Substrate moisture'],['胶层转移','Adhesive transfer']],

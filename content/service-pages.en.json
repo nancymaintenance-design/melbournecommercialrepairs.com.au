@@ -1,7 +1,7 @@
 [
   {
     "title": "Commercial Building Maintenance and Everyday Repairs",
-    "heroCopy": "We inspect doors that won’t latch, damaged plasterboard, stained ceilings and loose joinery. We itemise repairs and replacements by area and coordinate the work through to handover.",
+    "heroCopy": "We carry out commercial flooring repairs and maintain doors, hardware, walls and ceilings across Melbourne. Where floors crack, dust or lift, we check the finish and substrate, then plan the repair around how each area is used.",
     "problems": [
       {
         "id": "building-maintenance-01",
@@ -55,7 +55,7 @@
       "items": [
         {
           "title": "Patch repairs",
-          "body": "We address local damage, joints and finish issues."
+          "body": "We check cracks, damaged joint edges and how well the finish is bonded before scoping local floor repairs."
         },
         {
           "title": "Replace damaged parts",
@@ -63,7 +63,7 @@
         },
         {
           "title": "Work in stages",
-          "body": "We group repairs and upgrades by work area."
+          "body": "We stage the work and reopening around customer, staff and equipment access."
         }
       ]
     },
@@ -76,7 +76,7 @@
       {
         "number": "2",
         "title": "Agree on the scope",
-        "body": "We itemise patching, component replacement and finish reinstatement by room."
+        "body": "We itemise substrate preparation, local repairs and finish reinstatement by area, and list replacements separately."
       },
       {
         "number": "3",
@@ -105,12 +105,12 @@
     "handover": [
       "Completed project checklist",
       "Process and finished photos",
-      "Door hardware checks, wall and ceiling finishes and follow-up items"
+      "Door, wall, ceiling and floor repairs, plus any items requiring follow-up"
     ],
     "faq": [
       {
         "question": "Can you take care of several repairs in one visit?",
-        "answer": "Yes. We combine items such as door hardware, plasterboard and fixed joinery in one scope, itemise the quote by area and coordinate site access for the trades."
+        "answer": "Yes. We can include door hardware, plasterboard, fixed joinery and floor repairs in one scope. We itemise the quote by area and coordinate access and protection for each trade."
       },
       {
         "question": "When can a concrete or sheet vinyl floor be repaired locally?",
@@ -122,7 +122,7 @@
       },
       {
         "question": "Can you schedule repairs around our business hours?",
-        "answer": "We plan the work around your operating hours and access routes, and explain which areas we need to access at each stage."
+        "answer": "We quote floor repairs around the affected area, substrate condition, equipment access and available downtime. For staged work, we agree on work zones and when each can reopen."
       }
     ]
   },
@@ -1386,7 +1386,7 @@
   },
   {
     "title": "Commercial Fit-outs and Make-good",
-    "heroCopy": "We handle commercial refurbishment and end-of-lease make good. We itemise what to retain, strip out, repair, repaint or replace against the existing condition and agreed handover scope.",
+    "heroCopy": "We coordinate commercial refurbishment and end-of-lease make good across Melbourne. We agree which floors, walls and fixtures need to stay, come out, be repaired or be replaced for handover.",
     "problems": [
       {
         "id": "fit-outs-make-good-01",
@@ -1405,9 +1405,9 @@
         "label": "Wall and floor damage after removal",
         "solution": {
           "heading": "Wall and floor reinstatement after removal",
-          "inspection": "We inspect exposed fixing holes, damaged wall lining, floor edges and existing finishes after removal and confirm the required finish by area.",
-          "method": "We itemise local wall and floor repairs, repainting and finish replacement and coordinate the order of work.",
-          "check": "We check completion item by item, organise photos and note follow-up work."
+          "inspection": "After strip-out, we check exposed fixing holes, adhesive residue, levelling layers and finishes. We identify floors that can stay and substrates that need work, then confirm the required finish by area.",
+          "method": "We price wall and floor repairs, substrate preparation and finish replacement separately, then sequence strip-out, levelling and reinstatement.",
+          "check": "We check the repair areas, floor transitions and agreed reinstatement against the handover scope, with photos and any follow-up items."
         }
       },
       {
@@ -1447,7 +1447,7 @@
         },
         {
           "title": "Restore",
-          "body": "We specify the repairs, replacements and finishes, then go through them item by item at handover."
+          "body": "We itemise retained floors, substrate repairs and local replacements, then hand over against the agreed finishes."
         }
       ]
     },
@@ -1491,11 +1491,11 @@
     "faq": [
       {
         "question": "Can you quote from our make-good scope?",
-        "answer": "Yes. We use the agreed handover requirements, site condition and access window to itemise retention, strip-out, repairs, repainting and replacements."
+        "answer": "Yes. We quote against the agreed handover scope, with separate items for removing old finishes and adhesive, repairing fixing holes, levelling and reinstating the floor. The area, substrate condition and access window affect the quote."
       },
       {
-        "question": "Can you handle strip-out, repairs and finishing together?",
-        "answer": "Yes. We coordinate the trades and sequence strip-out, repairs and finishing around access at your premises."
+        "question": "Does the old floor need levelling or a new finish?",
+        "answer": "We first check substrate flatness, moisture and the bond of the existing finish. A suitable cementitious levelling compound prepares the base for a new covering. Self-levelling epoxy is a resin finish, and sheet vinyl is a separate floor covering. We use the site condition and handover scope to decide what can stay and what needs repair or renewal."
       },
       {
         "question": "Can parts of the premises remain in use during refurbishment?",
