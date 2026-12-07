@@ -44,7 +44,18 @@ module.exports=function renderTopics(page,data,serviceSlugs,sectorSlugs){
    {'@type':x.isService?'Service':'WebPage','@id':'/'+x.route+'/#topic',name:x.h1En,description:descriptionEn,...(x.isService?{serviceType:x.label[1],provider:{'@id':'/#ellis-organization'},areaServed:{'@type':'City',name:'Melbourne'}}:{about:{'@id':'/#ellis-organization'}})},
    {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:'/'},{'@type':'ListItem',position:2,name:x.isService?'Services':'Property sectors',item:x.isService?'/services/':'/sectors/'},{'@type':'ListItem',position:3,name:x.h1En,item:'/'+x.route+'/'}]}
   ]};
-  const serviceLinks=(i,cls)=>{const items=(sectionLinks[x.id]?.[i]||[]).map(id=>`<a href="/${byId[id].route}/" data-local-page data-zh="${esc(byId[id].label[0])} ↗" data-en="${esc(byId[id].label[1])} ↗">${esc(byId[id].label[0])} ↗</a>`).join('');return items?`<div class="${cls}">${items}</div>`:'';};
+  const serviceLinks = (i, cls) => {
+   const floors = x.flooringLink?.[0] === i ? x.flooringLink.slice(1) : undefined;
+   const ids = sectionLinks[x.id]?.[i] || [];
+   const linkedIds = floors && !ids.includes('S01') ? ['S01', ...ids] : ids;
+   const items = linkedIds.map(id => {
+    const service = byId[id];
+    const floorScope = floors && id === 'S01';
+    const [zh, en] = floorScope ? floors : service.label;
+    return `<a href="/${service.route}/${floorScope ? '#solutions' : ''}" data-local-page data-zh="${esc(zh)} ↗" data-en="${esc(en)} ↗">${esc(zh)} ↗</a>`;
+   }).join('');
+   return items ? `<div class="${cls}">${items}</div>` : '';
+  };
   const body=sectorDetail(x,serviceLinks);
   const flowAssets='<link rel="stylesheet" href="/sector-detail-flow.css"><script src="/sector-detail-flow.js" defer></script>';
   page(x.route,x.h1Zh,x.h1En,body+faq+cta,related,{topic:x,intro:x.intro,titleZh,titleEn,descriptionZh,descriptionEn,extraHead:`${flowAssets}<script type="application/ld+json">${json(schema)}</script>`});
