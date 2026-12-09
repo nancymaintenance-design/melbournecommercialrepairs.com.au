@@ -28,7 +28,7 @@ const photo = name => '/assets/news-technical/led-manual/' + name + '.webp';
 const assets = '<link rel="stylesheet" href="/led-field-manual.css"><script src="/led-field-manual.js" defer></script>';
 
 function detail(article, ui) {
- const {text,paragraphs,label,link,image,h1,brand,publisher,esc,copy,serviceName,serviceArt,category,related,followUp}=ui;
+ const {text,paragraphs,label,link,image,h1,brand,publisher,esc,copy,serviceName,serviceArt,category,related,followUp,propertyGuide}=ui;
  const topic = article.visuals || topicVisuals[article.slug];
  const editorial = article.editorial;
  const isFieldTopic = Boolean(topic || editorial);
@@ -142,6 +142,7 @@ function detail(article, ui) {
    ${paragraphs(article.verification)}
    ${followUp?'<p class="led-context">'+text('span',['维护预算与进场协调','Maintenance budgets and access'])+' '+link(followUp.route,followUp.title.map(s=>s.replaceAll('\n',' ')))+'</p>':''}
    <p class="led-context">${text('span',serviceContext?.prompt || ['对应服务','Related service'])} ${verificationServiceLink}</p>
+   ${propertyGuide ? `<p class="led-context">${propertyGuide}</p>` : ''}
   </div>`;
   return [mechanism,evidence,methods,verification].map((body,index)=>chapter(index,body)).join('');
  }

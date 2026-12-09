@@ -53,8 +53,12 @@ module.exports=function renderTopics(page,data,serviceSlugs,sectorSlugs){
     const floorScope = floors && id === 'S01';
     const [zh, en] = floorScope ? floors : service.label;
     return `<a href="/${service.route}/${floorScope ? '#solutions' : ''}" data-local-page data-zh="${esc(zh)} ↗" data-en="${esc(en)} ↗">${esc(zh)} ↗</a>`;
-   }).join('');
-   return items ? `<div class="${cls}">${items}</div>` : '';
+   });
+   if (x.areaLink?.[0] === i) {
+    const [, slug, zh, en] = x.areaLink;
+    items.push(`<a href="/areas/melbourne/${slug}/" data-local-page data-zh="${esc(zh)} ↗" data-en="${esc(en)} ↗">${esc(zh)} ↗</a>`);
+   }
+   return items.length ? `<div class="${cls}">${items.join('')}</div>` : '';
   };
   const body=sectorDetail(x,serviceLinks);
   const flowAssets='<link rel="stylesheet" href="/sector-detail-flow.css"><script src="/sector-detail-flow.js" defer></script>';

@@ -107,10 +107,17 @@ function library() {
  </div>`;
 }
 
+const officeGuidePrompts = {
+ 'maintenance-plan':['办公楼的计划维护与按需维修','Planned maintenance and one-off repairs for offices'],
+ 'doors-hardware-latching':['办公期间的门和五金维修','Door and hardware repairs in occupied offices']
+};
+
 function detail(article) {
+ const officeGuide = officeGuidePrompts[article.slug];
  return fieldManual.detail(article,{
   text,paragraphs,label,link,image,h1,brand,publisher,esc,copy,serviceName,serviceArt,
   category:filters[article.category],related:article.related.map(slug=>articleBySlug[slug]),
+  propertyGuide:officeGuide ? link('/sectors/offices/',officeGuide) : '',
   followUp:article.slug==='maintenance-plan' ? articleBySlug['commercial-maintenance-priorities-and-budget'] : undefined
  });
 }

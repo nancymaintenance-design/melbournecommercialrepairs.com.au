@@ -1,12 +1,14 @@
 module.exports={
 I01:{keyword:'office maintenance Melbourne',h1Zh:'墨尔本办公室及写字楼维修与维护',
+ h2En:{0:'Reactive Repairs in Occupied Offices',3:'Planned Office Maintenance'},
  flooringLink:[0,'办公室地面与建筑维修','Office floor and building repairs'],
- intro:['我们为墨尔本的办公室和写字楼提供维修与维护，涵盖接待区、会议室、茶水间、洗手间和共用空间。我们按照楼层、租户办公时间和通行要求安排工种。','We maintain offices across Melbourne, from reception areas and meeting rooms to kitchenettes, amenities and common areas. We schedule the trades by floor and around tenant access and office hours.'],
+ intro:['我们为墨尔本的办公室和写字楼提供计划维护和单次维修，涵盖接待区、会议室、茶水间、洗手间和共用空间。我们按照楼层、租户办公时间和通行要求安排工种。','We provide planned office building maintenance and one-off repairs across Melbourne, including reception areas, meeting rooms and shared amenities. We schedule trades by floor and around tenant access and office hours.'],
+ cta:{title:['把现场需求告诉我们','Tell us what your site needs'],intro:['请提供地址、受影响的楼层或房间、故障描述及可用照片，并注明可施工时段、门禁要求和现场联系人。','Share the address, affected floor or room, a brief fault description and photos if available. Include your preferred work window, access requirements and site contact.'],button:['开始项目咨询 ↗','Discuss your project ↗']},
  sections:[
- ['使用中办公室与租户区域维修','我们按楼层检查门、隔墙、吊顶和松动的地板边缘；遇到不平或卷材松脱时，我们核对基层和过渡条，再安排局部地面维修及员工通行。','We check doors, partitions, ceilings and loose flooring by level. Where floors are uneven or sheet vinyl has lifted, we inspect the subfloor and transitions and plan local floor repairs around staff access.'],
+ ['使用中办公室的临时报修','接到单次报修后，我们先确认受影响的楼层或房间，再检查门、隔墙、吊顶或松动的地面。遇到地面不平或卷材松脱时，我们核对基层和过渡条，再安排局部维修及员工通行。','For one-off repairs, we identify the affected floor or room and check doors, partitions, ceilings or loose flooring. If a floor is uneven or sheet vinyl has lifted, we inspect the subfloor and transitions and plan local repairs around staff access.'],
  ['办公室空调、照明与电气故障','会议室过热、局部照明失效或供电问题需要明确受影响区域。我们根据设备位置和工作时段协调空调与电气检查；需要停用设备或调整天花的工作，在进入现场前讨论范围和顺序。','An overheated meeting room, failed lighting or a power fault needs a clear record of where the fault is. We coordinate HVAC and electrical checks around equipment locations and office hours. Any equipment shutdown or ceiling access is discussed before the work is scheduled.'],
  ['茶水间、洗手间与共用设施','茶水间龙头、排水、热水及洗手间设施问题，既涉及维修也涉及使用安排。我们先确认可用替代设施和管线位置，再衔接水管、表面恢复及清理工作，便于租户了解哪些空间受影响。','Kitchenette taps, drainage, hot water and washroom faults need repairs planned around the people using the building. We confirm alternative amenities and pipe locations before coordinating plumbing, surface reinstatement and cleaning, so tenants can understand which spaces are affected.'],
- ['围绕办公时段安排进场与维护','我们与楼宇和租户联系人确认门禁、电梯和高使用时段，把有噪声、需要打开吊顶或短时停用的工作单独排期。定期巡检与单次修理分别列入报价。','We agree on access, lifts and busy periods with building management and tenants. We schedule noisy work, ceiling access and short shutdowns separately, and itemise planned visits and one-off repairs.']
+ ['办公室计划维护','我们与物业经理商定巡检安排，按楼层检查高频使用的门、室内饰面和共用设施。我们与楼宇管理方及租户确认门禁、电梯和高峰时段，另行安排噪声工序、吊顶检查及短时停用。','For planned maintenance, we agree on an inspection schedule with the property manager and group checks for high-use doors, finishes and shared amenities by floor. We confirm access, lifts and busy periods with building management and tenants, then schedule noisy work, ceiling access and short shutdowns separately.']
  ],faqs:[
  [0,'一次办公室维护可以安排哪些维修？','我们可统一安排门、墙面、吊顶、固定木作、照明、空调和水管维修，并按楼层整理施工范围。专用设备和较大的翻新项目会单列报价范围。','We can organise door, wall, ceiling, joinery, lighting, air conditioning and plumbing repairs together. We plan the work by floor and scope specialist equipment or larger refurbishments separately.'],
  [1,'可以安排在正常办公时间之外吗？','我们可以配合办公时间安排维修。我们会与楼宇管理方和受影响租户确认进场时段，按现场和工序安排各项工作。','We can schedule repairs around office hours. We confirm access with building management and affected tenants, then plan each task for a suitable time.'],
@@ -40,6 +42,7 @@ I03:{keyword:'restaurant maintenance Melbourne',h1Zh:'墨尔本餐饮场所及�
  [3,'客房与浴室维修可以按入住情况分批吗？','可以。我们与前台或物业团队按房号安排进场和施工，配合客房周转时间，并在客房交还前检查维修结果。','Yes. We stage repairs by room with reception or your property team, work around room turnover and check the repairs before handing each room back.']
  ],related:['S01','S03','S04','S05','S10','S12']},
 I04:{keyword:'warehouse maintenance Melbourne',h1Zh:'墨尔本仓库与物流设施维护',
+ areaLink:[3,'north-west','墨尔本西北区仓库维修','Warehouse repairs in Melbourne’s north-west'],
  flooringLink:[1,'仓库地坪维修','Warehouse floor repairs'],
  intro:['我们为墨尔本仓库及物流中心维修屋面、地面、高位照明、工业门周边和员工设施，也维护装卸区及室外场地。我们按发货时段和车辆、行人路线划分施工区。','We maintain warehouses and logistics sites across Melbourne, including roofs, floors, high-bay lighting, industrial door surrounds, staff amenities and loading areas. We plan the work around dispatch schedules and keep vehicle and pedestrian access in view.'],
  sections:[
@@ -53,6 +56,7 @@ I04:{keyword:'warehouse maintenance Melbourne',h1Zh:'墨尔本仓库与物流设
  [3,'屋顶、地面与室外维修可以一起协调吗？','可以。我们将各区域缺陷和工种分别列明，按现场通行、设备使用及材料进出安排顺序，避免遗漏相关排水或表面恢复工作。','Yes. We identify defects and trades by area, then discuss sequencing around access, equipment use and material movement, including associated drainage or reinstatement work.']
  ],related:['S01','S02','S03','S04','S11','S12']},
 I05:{keyword:'industrial building maintenance Melbourne',h1Zh:'墨尔本工厂与工业园区物业维护',
+ areaLink:[3,'north-west','墨尔本西北区工业物业维修','Industrial repairs in Melbourne’s north-west'],
  flooringLink:[1,'工业地坪维修','Industrial floor repairs'],
  intro:['我们为墨尔本厂房和工业园区提供建筑、地面、共用通道及楼宇设备维护。我们按租户、区域和可停用时段组织施工，涉及专用生产设备时会与现场负责人明确各项工作的分工。','We maintain factory buildings, external surfaces, common routes and building services across Melbourne. We stage work by tenancy, area and shutdown window, and liaise with your site contact where building work overlaps with specialist production equipment.'],
  sections:[
@@ -66,6 +70,7 @@ I05:{keyword:'industrial building maintenance Melbourne',h1Zh:'墨尔本工厂�
  [2,'维护范围是厂房建筑还是生产机器？','我们维护厂房建筑、园区和楼宇设备。故障涉及专用生产设备时，我们与现场负责人确认建筑及设备维修各自的工作范围。','We maintain factory buildings, grounds and building services. If a fault also involves specialist production machinery, we work with your site contact to scope the building work and the equipment work separately.']
  ],related:['S01','S02','S03','S05','S07','S11']},
 I06:{keyword:'medical centre maintenance Melbourne',h1Zh:'墨尔本医疗和健康服务场所设施维护',
+ areaLink:[0,'north-east','墨尔本东北区诊所维修','Clinic repairs in Melbourne’s north-east'],
  flooringLink:[0,'地板接缝与室内维修','Vinyl seam and interior repairs'],
  intro:['我们为墨尔本的诊所、医疗中心和其他健康服务场所提供维修。我们按诊室、接待区、楼宇设备和室外通道划分工作区，配合预约、患者通行和现场要求安排施工。','We maintain clinics, medical centres and other healthcare facilities across Melbourne. We organise work in consulting rooms, reception areas, building services and outdoor access routes around bookings, patient access and site requirements.'],
  sections:[
@@ -79,6 +84,7 @@ I06:{keyword:'medical centre maintenance Melbourne',h1Zh:'墨尔本医疗和健�
  [3,'你们维修建筑设施还是医疗器械？','本页承接建筑及普通楼宇设施维护。医疗器械需要设备专有的服务范围和要求，不包含在一般建筑维修承诺中。','This page covers building and ordinary building-services maintenance. Clinical equipment requires device-specific servicing scope and requirements and is not included as a general building repair commitment.']
  ],related:['S01','S03','S04','S05','S07','S10']},
 I07:{keyword:'school maintenance Melbourne',h1Zh:'墨尔本学校及社区设施维修与维护',
+ areaLink:[1,'north-east','墨尔本东北区学校维护','School maintenance in Melbourne’s north-east'],
  flooringLink:[0,'地板与室内设施维修','Floor and interior repairs'],
  intro:['我们为墨尔本的学校和社区设施维修教室、共用空间、场地及楼宇设备。我们按教学、假期和社区活动安排工种，提前确认进场、施工区域和交还时间。','We maintain classrooms, shared spaces, grounds and building services at schools and community facilities across Melbourne. We plan access, work zones and handover around the school calendar and community events.'],
  sections:[

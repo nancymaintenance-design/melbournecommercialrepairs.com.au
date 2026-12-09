@@ -233,7 +233,14 @@ function hubRegionPreview(c) {
     const serviceIndexes=r.slug==='cbd-inner-melbourne'?[0,1,3]:[0,1,2];
     const featured=serviceIndexes.map(index=>r.priorityServices[index]);
     const subtitle=hubPropertyTypes[r.slug]?.[c.lang==='zh'?0:1] || r.nameEn;
-    return `<article class="region-preview__panel${i===0?' is-active':''}" id="preview-${e(r.areaParam)}" data-region-preview-panel="${e(r.areaParam)}"><div class="region-preview__media">${picture(c,v.preview)}<span class="region-preview__scene-label">${c.t('场景示意','SCENE ILLUSTRATION')}</span></div><div class="region-preview__copy"><h3>${e(c.lang==='zh'?r.nameZh:r.nameEn)}</h3><p class="region-preview__subtitle">${e(subtitle)}</p><ul class="region-preview__services">${featured.map((service,j)=>`<li><a href="${e(c.service(service.slug))}">${icon(hubServiceIcons[service.slug]||'wrench')}<span>${e(shortService(c,service.slug))}</span>${icon('arrow')}</a></li>`).join('')}</ul>${action(c.t('进入地区详情','Explore the region'),c.regionHref(r),'blue')}</div></article>`;
+    const regionAction={
+      'north-east':[c.t('东北区维护','North East services'),c.t('东北区维护服务，墨尔本商业物业','North East services for commercial properties in Melbourne')],
+      'north-west':[c.t('西北区维护','North West services'),c.t('西北区维护服务，墨尔本仓库和展厅','North West services for warehouses and showrooms in Melbourne')],
+    }[r.areaParam];
+    const explore=regionAction
+      ?action(regionAction[0],c.regionHref(r),'blue',`aria-label="${e(regionAction[1])}"`)
+      :action(c.t('进入地区详情','Explore the region'),c.regionHref(r),'blue');
+    return `<article class="region-preview__panel${i===0?' is-active':''}" id="preview-${e(r.areaParam)}" data-region-preview-panel="${e(r.areaParam)}"><div class="region-preview__media">${picture(c,v.preview)}<span class="region-preview__scene-label">${c.t('场景示意','SCENE ILLUSTRATION')}</span></div><div class="region-preview__copy"><h3>${e(c.lang==='zh'?r.nameZh:r.nameEn)}</h3><p class="region-preview__subtitle">${e(subtitle)}</p><ul class="region-preview__services">${featured.map((service,j)=>`<li><a href="${e(c.service(service.slug))}">${icon(hubServiceIcons[service.slug]||'wrench')}<span>${e(shortService(c,service.slug))}</span>${icon('arrow')}</a></li>`).join('')}</ul>${explore}</div></article>`;
   }).join('')}</div></section>`;
 }
 function hubServices(c) {
