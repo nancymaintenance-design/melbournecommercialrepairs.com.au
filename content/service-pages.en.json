@@ -1,7 +1,7 @@
 [
   {
     "title": "Commercial Building Maintenance and Everyday Repairs",
-    "heroCopy": "We carry out commercial flooring repairs and maintain doors, hardware, walls and ceilings across Melbourne. Where floors crack, dust or lift, we check the finish and substrate, then plan the repair around how each area is used.",
+    "heroCopy": "We repair doors and hardware, walls, ceilings and commercial floors across Melbourne. Tell us which rooms are affected and which routes need to stay open so we can scope the work by area.",
     "problems": [
       {
         "id": "building-maintenance-01",
@@ -76,7 +76,7 @@
       {
         "number": "2",
         "title": "Agree on the scope",
-        "body": "We itemise substrate preparation, local repairs and finish reinstatement by area, and list replacements separately."
+        "body": "We list local repairs, replacement parts and finish reinstatement separately. The scope identifies any work that needs further investigation, such as recurring ceiling stains or movement at a floor joint."
       },
       {
         "number": "3",
@@ -86,7 +86,7 @@
       {
         "number": "4",
         "title": "Check the work and hand over",
-        "body": "We check that the repaired area works as intended and note anything that needs follow-up."
+        "body": "At handover we record which doors latch, which surfaces have been reinstated and which zones can reopen. We flag unresolved moisture or movement for follow-up."
       }
     ],
     "gallery": {
@@ -99,7 +99,7 @@
         "After: the finish and skirting from the same angle",
         "Inspection: details near door and cabinet"
       ],
-      "label": "Maintenance scene examples",
+      "label": "Illustrative example: wall and skirting repairs beside a doorway",
       "status": "illustrative-until-real-project-assets-added"
     },
     "handover": [

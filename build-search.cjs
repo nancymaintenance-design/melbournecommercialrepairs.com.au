@@ -18,7 +18,7 @@ const root = __dirname;
 const localeDirectory = '_ellisl10n';
 const lastmodFile = path.join(root, 'content', 'search-lastmod.json');
 const lastmod = fs.existsSync(lastmodFile) ? JSON.parse(fs.readFileSync(lastmodFile, 'utf8')) : {};
-const option = process.argv[2];
+const [option, ...routeOptions] = process.argv.slice(2);
 const seedFingerprints = option === '--record-fingerprints';
 const dateOverride = option?.match(/^--lastmod=(\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2}))?)$/)?.[1];
 if (option && !seedFingerprints) {
@@ -26,6 +26,10 @@ if (option && !seedFingerprints) {
   new Date(dateOverride.slice(0, 10)).toISOString().slice(0, 10) === dateOverride.slice(0, 10),
  'Expected --lastmod=YYYY-MM-DD or an ISO timestamp with a timezone');
 }
+const releaseRoutes = new Set(routeOptions.map(argument => {
+ assert(dateOverride && argument.startsWith('--route='), 'Expected --route=/page/ with --lastmod');
+ return argument.slice('--route='.length);
+}));
 
 const escapeText = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const escapeAttribute = text => escapeText(text).replaceAll('"', '&quot;');
@@ -197,6 +201,7 @@ const pages = [path.join(root, 'index.html'), ...['about', 'areas', 'contact', '
  .flatMap(section => [...pageFiles(path.join(root, section))])];
 const routeOf = file => '/' + path.relative(root, file).replaceAll('\\', '/').replace(/index\.html$/, '');
 const pageRoutes = new Set(pages.map(routeOf));
+for (const route of releaseRoutes) assert(pageRoutes.has(route), 'Unknown release route: ' + route);
 const sitemap = [];
 const nextLastmod = {};
 const publicRecords = {zh: [], en: []};
@@ -228,8 +233,10 @@ for (const file of pages) {
  const hash = crypto.createHash('sha256').update(JSON.stringify([zh.fingerprint, en.fingerprint]).replaceAll('\\r\\n', '\\n')).digest('hex');
  const entry = lastmod[route];
  // An ordinary build retains the last verified date. Only an explicit release record advances it.
- const date = dateOverride && entry?.hash !== hash ? dateOverride : entry?.date;
- nextLastmod[route] = date ? {hash, date} : {hash};
+ const selected = releaseRoutes.has(route);
+ const date = selected || (dateOverride && !releaseRoutes.size && entry?.hash !== hash) ? dateOverride : entry?.date;
+ if (!releaseRoutes.size || selected) nextLastmod[route] = date ? {hash, date} : {hash};
+ else if (entry) nextLastmod[route] = entry;
  const destination = path.join(root, localeDirectory, relative);
  fs.mkdirSync(path.dirname(destination), {recursive: true});
  const zhPage = withMachineMetadata(zh, route, 'zh', date);

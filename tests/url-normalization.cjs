@@ -45,9 +45,12 @@ async function main() {
     ['/index.html', '/?lang=en'],
     ['/services/index.html?lang=zh', '/services/?lang=zh'],
     ['/areas/melbourne/cbd-inner?lang=zh', '/areas/melbourne/cbd-inner/?lang=zh'],
-    ['/contact?service=roofing-waterproofing', '/contact/?service=roofing-waterproofing&lang=en'],
-    ['/contact/?lang=en&lang=zh&area=cbd-inner', '/contact/?lang=zh&area=cbd-inner'],
-    ['/contact/?lang=zh&lang=en&area=cbd-inner', '/contact/?lang=en&area=cbd-inner'],
+    ['/contact?service=roofing-waterproofing', '/contact/?lang=en#enquiry?service=roofing-waterproofing'],
+    ['/contact/?lang=en&lang=zh&area=cbd-inner', '/contact/?lang=zh#contact-enquiry-form?area=cbd-inner'],
+    ['/contact/?lang=zh&lang=en&area=cbd-inner', '/contact/?lang=en#contact-enquiry-form?area=cbd-inner'],
+    ['/contact/?lang=en&area=casey-cardinia', '/contact/?lang=en#contact-enquiry-form?area=casey-cardinia'],
+    ['/contact/?lang=en&service=0', '/contact/?lang=en#enquiry?service=0'],
+    ['/contact/?utm_source=fixture&area=cbd-inner&service=roofing-waterproofing&lang=en', '/contact/?utm_source=fixture&lang=en#contact-enquiry-form?area=cbd-inner&service=roofing-waterproofing'],
     ['/faq/?lang=invalid&topic=roofing', '/faq/?lang=en&topic=roofing'],
     ['/faq/?lang=invalid&lang=zh&lang=invalid&topic=roofing', '/faq/?lang=zh&topic=roofing'],
     ['/faq/?lang=zh&lang=zh&topic=roofing', '/faq/?lang=zh&topic=roofing'],
@@ -56,7 +59,7 @@ async function main() {
     const result = await request(url);
     assert.equal(result.status, 308, url);
     assert.equal(result.headers.Location, expected, url);
-    const second = await request(expected);
+    const second = await request(expected.split('#')[0]);
     assert.equal(second.status, 200, expected);
   }
 
@@ -64,7 +67,7 @@ async function main() {
     query: {__ellisPage:'/contact/', lang:['zh', 'invalid', 'en'], area:'cbd-inner'},
   });
   assert.equal(rewritten.status, 308);
-  assert.equal(rewritten.headers.Location, '/contact/?lang=en&area=cbd-inner');
+  assert.equal(rewritten.headers.Location, '/contact/?lang=en#contact-enquiry-form?area=cbd-inner');
 
   const preservedOrder = await request('/api/normalize-page?__ellisPage=%2Ffaq%2F&lang=zh&lang=invalid&lang=en&topic=roofing', {
     query: {__ellisPage:'/faq/', lang:['en', 'invalid', 'zh'], topic:'roofing'},
@@ -83,11 +86,8 @@ async function main() {
   assert.equal((await request('/contact/?lang=en', {method:'HEAD'})).body, '');
 
   for (const [url, expected] of [
-    ['/contact/?service=roofing-waterproofing&lang=en', '/contact/?lang=zh&service=roofing-waterproofing'],
-    ['/contact/?lang=en&area=cbd-inner', '/contact/?lang=zh&area=cbd-inner'],
     ['/faq/?lang=en&topic=roofing', '/faq/?lang=zh&topic=roofing'],
     ['/faq/?lang=zh&topic=roofing&q=private', '/faq/?lang=en&topic=roofing'],
-    ['/contact/?lang=zh&area=not-a-real-region', '/contact/?lang=en'],
   ]) {
     const result = await request(url);
     assert.equal(result.status, 200, url);
@@ -96,7 +96,7 @@ async function main() {
   }
 
   for (const url of [
-    '/contact/?utm_source=fixture&area=cbd-inner&service=roofing-waterproofing&lang=en',
+    '/contact/?utm_source=fixture&lang=en',
     '/faq/?topic=roofing&utm_campaign=fixture&lang=zh',
   ]) {
     const result = await request(url);
@@ -116,6 +116,12 @@ async function main() {
     assert.deepEqual(attrs(result.body, node => node.tagName === 'a' && hasAttr(node, 'data-language-switch'))
       .map(link => link.href), [url.pathname + '?lang=' + other], url.href + ' language link');
     const head = result.body.split('</head>')[0];
+    for (const {href} of attrs(result.body, node => node.tagName === 'a' && hasAttr(node, 'href'))) {
+      const destination = new URL(href, origin);
+      if (destination.origin === origin && destination.pathname === '/contact/') {
+        assert(!destination.searchParams.has('area') && !destination.searchParams.has('service'), url.href + ': ' + href);
+      }
+    }
     const schema = JSON.parse(head.match(/<script type="application\/ld\+json" data-ellis-discovery>([\s\S]*?)<\/script>/)?.[1]);
     const webpage = schema['@graph'].find(entry => entry.url === url.href && entry.inLanguage);
     assert.equal(webpage?.inLanguage, language === 'en' ? 'en-AU' : 'zh-CN', url.href + ' structured data language');

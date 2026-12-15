@@ -1992,7 +1992,7 @@
           "metaDescription": "为 Banyule、Heidelberg West 和 Greensborough 的诊所、学校及办公室提供商业物业维护。根据进出场条件安排维修。",
           "heroLead": "Banyule 一带的诊所、学校及办公室维修。",
           "coverageLead": "在 Heidelberg West 和 Greensborough 等地，我们结合开放时间与出入要求，为诊所、学校及办公室安排维修。",
-          "localIntro": "我们为墨尔本东北区及 Banyule 一带的诊所、办公室、学校和社区设施提供维修。门窗、空调、供排水和室外设施可统一报修。我们按房间用途和公众通行要求划分工作区，并分别记录共用区域和租户空间的施工与交接事项。",
+          "localIntro": "在 Banyule 一带的诊所、学校和办公室，我们把门与墙面维修按房间和通行路线列项。报修时可注明受影响的诊室或教室、必须保持开放的入口，以及预约或上课间隙。共用通道和租户房间分别记录，便于交接。",
           "sectionHeadings": {
             "services": "适合东北区物业的维护入口",
             "scenarios": "按场所使用方式安排维修",
@@ -2006,9 +2006,9 @@
             {
               "id": "clinic-reception",
               "title": "诊所与接待空间",
-              "problem": "门具、墙面或空调问题与预约接待区域重叠。",
+              "problem": "如果接待区的门关不严或墙面受损，先明确哪条患者通道必须保持开放。",
               "approach": "我们先确认房间用途、工作边界与出入安排，再分项处理建筑和设备维护。",
-              "handover": "我们交接完成事项、剩余问题和恢复使用前需要确认的内容。",
+              "handover": "交接时记录已解决的故障、可恢复使用的房间及尚待处理的工单。",
               "serviceSlugs": [
                 "building-maintenance",
                 "hvac-building-systems"
@@ -2023,7 +2023,7 @@
               "id": "community-amenities",
               "title": "教育与社区共用设施",
               "problem": "洗手间、茶水区与庭院设施需要在人员使用间隙维护。",
-              "approach": "我们核对设施清单、用水安排与室外作业边界，将清理、修复和复查分阶段衔接。",
+              "approach": "我们确认备用洗手间、用水停用时段和学生通行路线，再分步安排修复、清理及复查。",
               "handover": "我们说明已处理点位及后续维护观察事项。",
               "serviceSlugs": [
                 "plumbing-drainage-gas",
@@ -2092,7 +2092,7 @@
           "metaDescription": "Commercial property maintenance for clinics, schools and offices in Banyule, Heidelberg West and Greensborough. Plan repairs around site access.",
           "heroLead": "Maintenance for clinics, schools and offices in Banyule and nearby suburbs.",
           "coverageLead": "In Heidelberg West and Greensborough, we plan repairs for clinics, schools and offices around building access and opening hours.",
-          "localIntro": "We maintain clinics, offices, schools and community premises across Melbourne’s north-east, including Banyule. We can organise door, air conditioning, plumbing and grounds repairs together. We plan around occupied rooms and public access, and record work in common areas separately from individual tenancies for handover.",
+          "localIntro": "For clinics, schools and offices in Banyule, we scope door and wall repairs by room and access route. When reporting a fault, identify the consulting room or classroom, the entrance that must stay open and any gap between appointments or classes. We record shared routes and tenancy rooms separately for handover.",
           "sectionHeadings": {
             "services": "Maintenance options for your property",
             "scenarios": "Plan work around how the site is used",
@@ -2106,9 +2106,9 @@
             {
               "id": "clinic-reception",
               "title": "Clinics and reception spaces",
-              "problem": "Door, finish or air-conditioning issues affect an occupied reception area.",
+              "problem": "If a reception door will not latch or a wall is damaged, we first confirm which patient route must remain open.",
               "approach": "We confirm room use, access and work limits before scheduling building and equipment work separately.",
-              "handover": "We record completed work, outstanding issues and checks needed before the area returns to use.",
+              "handover": "We record the faults addressed, the rooms ready to return to use and any work orders that remain open.",
               "serviceSlugs": [
                 "building-maintenance",
                 "hvac-building-systems"
@@ -2123,7 +2123,7 @@
               "id": "community-amenities",
               "title": "Education and community amenities",
               "problem": "Amenities, staff areas and courtyards need attention between periods of use.",
-              "approach": "We check the facilities list, water-use arrangements and outdoor work boundaries, then schedule cleaning, repairs and checks in stages.",
+              "approach": "We confirm which washrooms remain available, when water can be shut off and where students will pass before scheduling repairs, clean-up and checks.",
               "handover": "We report where we worked and what to monitor during ongoing maintenance.",
               "serviceSlugs": [
                 "plumbing-drainage-gas",
@@ -2317,7 +2317,7 @@
           "metaDescription": "为墨尔本西北区的仓库和展厅提供商业物业维护，结合装卸时段和通行需求安排屋面渗漏维修。",
           "heroLead": "为机场周边仓库和展厅安排屋面及装卸区维修。",
           "coverageLead": "在 Hume、Airport West 和 Broadmeadows 一带，我们为仓库安排屋面渗漏维修，兼顾装卸时段和车辆通行。",
-          "localIntro": "我们为墨尔本西北区的仓库、展厅、办公室和商业园区提供维护，包括 Hume 和机场周边的物业。从屋面漏水和照明故障到场地修复，我们会按物业用途和收发货时间安排施工，并提前协调需移车、暂时封闭或调整通道的区域。",
+          "localIntro": "Hume 和机场周边的仓库可按月台编号、车辆路线和交货时段报修。屋面漏水要注明下方货物及设备；地坪接缝崩边、卷门故障或路面损坏则注明受影响的作业区。仓库地坪与建筑维修按区域列项，先商定临时通行和重新开放的条件。",
           "sectionHeadings": {
             "services": "西北区商业与工业物业维护",
             "scenarios": "从装卸区到办公区，逐项展开",
@@ -2331,9 +2331,9 @@
             {
               "id": "warehouse-roof",
               "title": "仓库屋面与室内保护",
-              "problem": "漏水点靠近库存或设备时，我们先检查受影响的范围。",
+              "problem": "如果漏水发生在货架或叉车通道上方，我们先核对受影响的库存、设备和通行区域。",
               "approach": "我们核对漏水记录、屋面进入条件和室内保护要求，再说明检查及修复范围。",
-              "handover": "我们记录处理位置、检查结果和仍需跟进的点位。",
+              "handover": "交接时注明检查或修复过的屋面部位，以及仍需在降雨后复查的位置。",
               "serviceSlugs": [
                 "roofing-waterproofing",
                 "building-maintenance"
@@ -2348,7 +2348,7 @@
               "id": "loading-access",
               "title": "装卸区与车辆通道",
               "problem": "路面、划线或入口设施维修可能与送货和人员通行发生重叠。",
-              "approach": "我们结合装卸时间划分施工区域，说明临时通行、作业顺序和恢复开放条件。",
+              "approach": "将接缝崩边、路面或入口故障定位到具体月台，结合送货时间划分施工区，并约定替代路线和重新开放的条件。",
               "handover": "我们按区域交接完成事项和使用注意点。",
               "serviceSlugs": [
                 "car-parks-external-works",
@@ -2417,7 +2417,7 @@
           "metaDescription": "Commercial property maintenance in North West Melbourne for warehouses and showrooms. Plan roof leak repairs around loading and access.",
           "heroLead": "Roof and loading-area repairs for warehouses and showrooms near the airport.",
           "coverageLead": "In Hume, Airport West and Broadmeadows, we schedule roof leak repairs for warehouses around loading times and vehicle access.",
-          "localIntro": "We maintain warehouses, showrooms, offices and business parks in Melbourne’s north-west, including Hume and the airport precinct. We plan roof repairs, lighting work and external maintenance around trading and loading hours. We agree on vehicle moves, temporary closures and alternative access before affected areas are taken out of use.",
+          "localIntro": "For warehouses in Hume and near the airport, report the dock number, vehicle route and delivery window. For a roof leak, identify stock or equipment below it. For damaged floor joints, roller-door faults or broken pavement, mark the affected work zone. We scope warehouse floor and building repairs by zone and agree on temporary access and reopening conditions.",
           "sectionHeadings": {
             "services": "Maintenance for commercial and industrial sites",
             "scenarios": "Explore the site from loading area to office",
@@ -2431,9 +2431,9 @@
             {
               "id": "warehouse-roof",
               "title": "Warehouse roof and internal protection",
-              "problem": "Where a leak is close to stock or equipment, we first check how far the affected area extends.",
+              "problem": "If a leak is above storage racks or a forklift lane, we first identify the stock, equipment and access routes affected.",
               "approach": "We check the leak history, roof access and indoor protection needs before setting the scope for investigation and repairs.",
-              "handover": "We record the locations attended, inspection findings and any follow-up work.",
+              "handover": "The handover records the roof areas inspected or repaired and any locations to recheck after rain.",
               "serviceSlugs": [
                 "roofing-waterproofing",
                 "building-maintenance"
@@ -2448,7 +2448,7 @@
               "id": "loading-access",
               "title": "Loading areas and vehicle routes",
               "problem": "Surface, marking or entrance repairs may overlap deliveries and pedestrian movement.",
-              "approach": "We plan work zones around loading times and confirm temporary access, work sequence and reopening requirements.",
+              "approach": "We mark damaged joints, pavement or entry faults by dock, plan work zones around deliveries and agree on alternative routes and reopening conditions.",
               "handover": "We hand over completed work and note any use requirements for each area.",
               "serviceSlugs": [
                 "car-parks-external-works",

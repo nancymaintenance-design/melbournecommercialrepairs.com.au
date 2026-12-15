@@ -28,16 +28,16 @@
     "date": "2026-11-21T06:03:48Z"
   },
   "/areas/melbourne/": {
-    "hash": "0e37e031b408c1da771ef7ab2e322a924c6b1d979d8c88d4495c81effa455793",
-    "date": "2026-11-25"
+    "hash": "0457c2e91757b97082c40379f805bc5a5f4a2b51e7e3b5b9a755bf6b80768268",
+    "date": "2026-12-09"
   },
   "/areas/melbourne/north-east/": {
-    "hash": "01e198bed3bc990328a1095fdf2c6a21c251f057d12530e8b77f515082f9e4e6",
-    "date": "2026-11-25"
+    "hash": "a459578090fe3af74a1446dd724e615efa67c2d7e875fbc4bc65c25ca783d408",
+    "date": "2026-12-15"
   },
   "/areas/melbourne/north-west/": {
-    "hash": "7efd21d74321e124ba3fd0eb58fafde91f8363b6503e4b384b88881694abfe08",
-    "date": "2026-11-25"
+    "hash": "0350fc7698427abce161ea3202fc22a15310debb60226b1127c5ef76ff8c3270",
+    "date": "2026-12-15"
   },
   "/areas/melbourne/northern/": {
     "hash": "e6a9b4366da89652a8d55ac1b7a4bf988a8179def91188580016aee2e3989ec3",
@@ -88,8 +88,8 @@
     "date": "2026-12-07"
   },
   "/insights/doors-hardware-latching/": {
-    "hash": "ceb925e4250a5235c1353410ad3ddc4d5d29ac9333cdced88e5b125c7a8e6c58",
-    "date": "2026-11-25"
+    "hash": "9b17170752eb98d4b970abb483b4d9437ca727876b7621a3ff7c783c98a30db3",
+    "date": "2026-12-09"
   },
   "/insights/drain-trap-seal-odours/": {
     "hash": "be0d8474580b7ef6d451c2b59a6f193351551d9d0462dbd7d0af73c63a5db8f6",
@@ -132,8 +132,8 @@
     "date": "2026-11-21T06:03:48Z"
   },
   "/insights/maintenance-plan/": {
-    "hash": "250aee0bde92e8b79461176bc5fb54a2b1258749fcdb5defab833e08b48c6af3",
-    "date": "2026-11-25"
+    "hash": "0d53aaa671d72ebc2ec2cffd6641675b0153418cd9d848715a111019fcc36102",
+    "date": "2026-12-15"
   },
   "/insights/meeting-room-carbon-dioxide-ventilation/": {
     "hash": "f3bbf8c691116d747327a97e2cea595dd705f568aa8d94f46d6a75d430ef5398",
@@ -192,8 +192,8 @@
     "date": "2026-12-07"
   },
   "/sectors/education-community/": {
-    "hash": "56cff4d98390eae546ff3667bee776c350a0c2b75c13a44ad77d3bc94e2ff0f3",
-    "date": "2026-12-07"
+    "hash": "2c50b0bfec2665c0ab548b0d00fdacedb719e77246a26ec8f991fe1d9ab08bea",
+    "date": "2026-12-09"
   },
   "/sectors/hospitality/": {
     "hash": "3de3df9d82a30959abdc54dcdaded4adf7654a7d1cb885ba1b0b533c61543db5",
@@ -204,28 +204,28 @@
     "date": "2026-11-25"
   },
   "/sectors/industrial-business-parks/": {
-    "hash": "a0290d6146233a3eee3e5b2cd6a88389c2a0f5a7670dce560e8d162a8d942961",
-    "date": "2026-12-07"
+    "hash": "048edcc5674607d0c1812818c2d81c99451bcfe37ce306015965f97e04472587",
+    "date": "2026-12-09"
   },
   "/sectors/medical-health/": {
-    "hash": "969d0d20f95ee431c598fbfc455a2af0281eda19afef401a53b0a014791929b7",
-    "date": "2026-12-07"
+    "hash": "dbcce146bd90890d6f4ad1c6da5a3705a77deb31fb54a52a8d7e6c50db0d3321",
+    "date": "2026-12-09"
   },
   "/sectors/offices/": {
-    "hash": "bd3e6417581a529e6d8702f643d4f3ea48240938d9359f992d35a97147d0e108",
-    "date": "2026-12-07"
+    "hash": "5b51bcd729ebb06bef3b431564433d712be05f3f7f274f3115fa0331b0429206",
+    "date": "2026-12-15"
   },
   "/sectors/retail-shopping-centres/": {
     "hash": "35f94b156503c4a988ddaf535482b906a13c57c0bfdc39caf03be4644f6cc471",
     "date": "2026-12-07"
   },
   "/sectors/warehouses-logistics/": {
-    "hash": "eb393612b4d1f5dca5bcc6bf147626c94b0f4ea76245dbf60930bb5d2320a6de",
-    "date": "2026-12-07"
+    "hash": "14a09abe36e842d6839da5b21496bb0c0da3b12d6e462e20b443bceb4e17bf15",
+    "date": "2026-12-09"
   },
   "/services/building-maintenance/": {
-    "hash": "c88633e9c72a64927e9931b70dfe4772549ec4711ec414a09f3c608e3da9a33e",
-    "date": "2026-12-07"
+    "hash": "cc371f4063d5824807fbc74a7c58e76349717b5e3fad2ec056d7f21fd7e59a51",
+    "date": "2026-12-15"
   },
   "/services/car-parks-external-works/": {
     "hash": "e4252cf623516cf8da57afb17971b57ed8d8e4c6688cd992ef529f47ed0d204f",
@@ -256,8 +256,8 @@
     "date": "2026-11-25"
   },
   "/services/": {
-    "hash": "a86808b413c7c88d145576b25d10a993979e63fc47b57a8bb6a1b1463754170f",
-    "date": "2026-11-18T07:56:49Z"
+    "hash": "ae9709b08cc94ca8b0cb16e06ce62690427f81d5a901e75b9b3a62b5b63f6385",
+    "date": "2026-12-15"
   },
   "/services/landscaping-irrigation/": {
     "hash": "2f3a672d5a791f89776dba8ca4f3cb71b84fdd32f72330a8a09e042a3ee930a7",
@@ -268,8 +268,8 @@
     "date": "2026-11-25"
   },
   "/services/roofing-waterproofing/": {
-    "hash": "dcd5c79f5d4e2c0f6242a10f0b229b4549cc1722daadeb3d0ff1975cadb37015",
-    "date": "2026-11-25"
+    "hash": "b628fc78e6f783cee7d6d5ed29ac8d89ee0c99b05023f1a505166f51d7f6feb7",
+    "date": "2026-12-09"
   },
   "/services/signage-wayfinding/": {
     "hash": "e844a6bea814816148590b73c1c31dc74b08234cddcf30b24961fb91818d0d02",

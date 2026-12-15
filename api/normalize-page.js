@@ -3,6 +3,7 @@ const path = require('node:path');
 const {origin: publicOrigin} = require('../content/search-config.cjs');
 const {urlLanguage} = require('../content/url-language.cjs');
 const {analyticsQueryRules} = require('../content/business-query.cjs');
+const {moveContactContextToFragment} = require('../locale-ui.js');
 
 const legacyHost = 'melbournecommercialrepairscomau.vercel.app';
 const pagePath = /^(?:about|contact|faq|privacy|(?:services|sectors|insights|areas\/melbourne)(?:\/[a-z-]+)?)$/;
@@ -25,7 +26,7 @@ function copyRoutedQuery(request, query) {
 function retainLanguageSwitchParams(body, route, language, incoming) {
   const rules = route === '/'
     ? {service: analyticsQueryRules['/contact/'].service, region: ['Melbourne']}
-    : analyticsQueryRules[route];
+    : route === '/faq/' ? analyticsQueryRules[route] : null;
   if (!rules) return body;
 
   const target = new URLSearchParams({lang: language === 'en' ? 'zh' : 'en'});
@@ -68,9 +69,12 @@ module.exports = async function normalizePage(req, res) {
   const host = String(req.headers.host || '').toLowerCase();
   const legacy = host === legacyHost;
   const languages = request.searchParams.getAll('lang');
-  if (requestedPath !== canonicalPath || languages.length !== 1 || languages[0] !== language || legacy) {
+  const contactVariant = canonicalPath === '/contact/' &&
+    (request.searchParams.has('area') || request.searchParams.has('service'));
+  if (requestedPath !== canonicalPath || languages.length !== 1 || languages[0] !== language || legacy || contactVariant) {
+    if (contactVariant) moveContactContextToFragment(request);
     request.searchParams.set('lang', language);
-    res.setHeader('Location', (legacy ? publicOrigin : '') + canonicalPath + request.search);
+    res.setHeader('Location', (legacy ? publicOrigin : '') + canonicalPath + request.search + request.hash);
     return res.status(308).end();
   }
 

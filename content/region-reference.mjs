@@ -36,11 +36,13 @@ const regionIntroLinks={
  'north-east': [
   ['诊所','clinics','/sectors/medical-health/'],
   ['学校','schools','/sectors/education-community/'],
-  ['办公室','offices','/sectors/offices/']
+  ['办公室','offices','/sectors/offices/'],
+  ['门与墙面维修','door and wall repairs','/services/building-maintenance/']
  ],
  'north-west': [
   ['仓库','warehouses','/sectors/warehouses-logistics/'],
-  ['屋面渗漏维修','roof leak repairs','/services/roofing-waterproofing/']
+  ['屋面渗漏维修','roof leak repairs','/services/roofing-waterproofing/'],
+  ['仓库地坪与建筑维修','warehouse floor and building repairs','/services/building-maintenance/']
  ],
  'bayside-southern': [['高处作业','plan access and protection','/insights/facade-cleaning/']]
 };
@@ -61,7 +63,7 @@ const existingPhoto={roof:'/assets/region-reference-v3/detail-roof.webp',hvac:'/
 export function renderRegionReference({data,page:r,lang='zh'}){
  const zh=lang==='zh',t=(a,b)=>zh?a:b,u=referenceRegions[r.areaParam],copy=r.locales[lang];
  const service=slug=>`/services/${slug}/?lang=${lang}`;
- const contact=slug=>`/contact/?lang=${lang}&area=${r.areaParam}${slug?'&service='+slug:''}#contact-enquiry-form`;
+ const contact=slug=>`/contact/?lang=${lang}#contact-enquiry-form?${new URLSearchParams(slug?{area:r.areaParam,service:slug}:{area:r.areaParam})}`;
  const photo=(name,alt,cls='',priority=false)=>`<img class="${cls}" src="/assets/region-reference-v3/${name}.webp" alt="${esc(alt)}" ${priority?'fetchpriority="high"':'loading="lazy"'} decoding="async" width="${name.startsWith('hero-')?1774:1536}" height="${name.startsWith('hero-')?887:1024}">`;
  const button=(label,href,kind='lime')=>`<a class="rr-button rr-button--${kind}" href="${esc(href)}">${esc(label)}${icon('arrow')}</a>`;
  const shortNames={'cbd-inner':'市中心及内城',eastern:'东区','south-east':'东南区',western:'西区',northern:'北区','north-east':'东北区','north-west':'西北区','bayside-southern':'Bayside 及南部','casey-cardinia':'Casey 与 Cardinia','frankston-mornington-peninsula':'Frankston 与莫宁顿半岛'};
@@ -120,7 +122,7 @@ export function renderRegionReference({data,page:r,lang='zh'}){
   return html;
  };
  const coverageLead=copy.coverageLead?linkIntro(copy.coverageLead):t('本区重点服务地区','Places we cover in this region');
- const localIntro=copy.coverageLead?esc(copy.localIntro):linkIntro(copy.localIntro);
+ const localIntro=linkIntro(copy.localIntro);
  const coverage=`<section class="rr-coverage" id="coverage"><h2>${icon('pin')}${esc(regionName)}${t('覆盖范围',' coverage')}</h2><p>${coverageLead}</p><ul class="rr-suburbs">${areaNames.map(name=>`<li>${esc(name)}</li>`).join('')}</ul><details><summary>${t('完整地区与维护说明','Full region and maintenance information')}${icon('plus')}</summary><div class="rr-coverage-body"><p>${localIntro}</p>${copy.scenarios.map(scene=>`<section><h3>${esc(scene.title)}</h3><p>${esc(scene.problem)}</p><p>${esc(scene.approach)}</p><p>${esc(scene.handover)}</p></section>`).join('')}${copy.planning.map(step=>`<p><strong>${esc(step.title)}</strong> ${esc(step.body)}</p>`).join('')}${r.priorityServices.map(s=>`<p><a href="${service(s.slug)}">${esc(zh?s.anchorZh:s.anchorEn)} ↗</a> ${esc(zh?s.contextZh:s.contextEn)}</p>`).join('')}</div></details><nav aria-label="${t('相关地区','Nearby regions')}">${related.map(region=>button(t(shortNames[region.areaParam],region.nameEn),`${region.route}?lang=${lang}`,'cream')).join('')}</nav></section>`;
  const faq=`<section class="rr-faq" aria-labelledby="rr-faq-heading"><h2 id="rr-faq-heading">${t('常见问题','Common questions')}</h2>${copy.faq.map((item,i)=>`<details ${i===0?'open':''}><summary>${esc(item.question)}<span aria-hidden="true"></span></summary><p>${esc(item.answer)}</p></details>`).join('')}</section>`;
  const popular=`<nav class="rr-popular" aria-label="${t('本区重点地区','Region highlights')}"><strong>${t('重点地区','Local areas')}</strong>${areaNames.slice(0,4).map(name=>`<a href="#coverage">${esc(name)}</a>`).join('')}<a href="#coverage">${t('全部','All')} ${areaNames.length} ↗</a></nav>`;

@@ -8,15 +8,21 @@ const homeSource=fs.readFileSync(pages[0],'utf8');
 const homeLocale=homeSource.search(/<script[^>]*src="\/locale-ui\.js\?/);
 const homeApp=homeSource.search(/<script[^>]*src="\/?app\.js\?/);
 assert(homeLocale>=0&&homeApp>homeLocale,'Homepage loads the shared locale helper before app.js');
-const {localizeUrl}=require('../locale-ui.js');
+const {localizeUrl,contactContext}=require('../locale-ui.js');
 const combined=localizeUrl(new URL('https://example.com/contact/?utm_source=ad&area=cbd-inner&service=roofing-waterproofing&lang=en&gclid=raw%2Bvalue&utm_source=second#contact-enquiry-form'),'zh');
-assert.equal(combined.href,'https://example.com/contact/?lang=zh&service=roofing-waterproofing&area=cbd-inner&utm_source=ad&gclid=raw%2Bvalue&utm_source=second#contact-enquiry-form');
+assert.equal(combined.href,'https://example.com/contact/?lang=zh&utm_source=ad&gclid=raw%2Bvalue&utm_source=second#contact-enquiry-form?area=cbd-inner&service=roofing-waterproofing');
 assert.equal(localizeUrl(combined,'zh').href,combined.href,'Link normalization must be stable');
+assert.deepEqual(Object.fromEntries(contactContext(combined)),{area:'cbd-inner',service:'roofing-waterproofing'});
 const faqUrl=localizeUrl(new URL('https://example.com/faq/?q=roof+repair&lang=zh&topic=roofing&lang=en#faq-results'),'en');
 assert.equal(faqUrl.href,'https://example.com/faq/?lang=en&topic=roofing&q=roof+repair#faq-results');
 const homeFooter=fs.readFileSync(pages[0],'utf8').match(/<footer\b[\s\S]*?<\/footer>/)[0];
 for(const file of pages){
  const html=fs.readFileSync(file,'utf8');
+ if(file===path.join(root,'contact','index.html')){
+  const localeScript=html.search(/<script[^>]*src="\/locale-ui\.js\?/);
+  const contactScript=html.search(/<script[^>]*src="\/contact-page\.js\?/);
+  assert(localeScript>=0&&contactScript>localeScript,'Contact loads the locale helper before form prefill');
+ }
  const header=html.match(/<header class="site-header">[\s\S]*?<\/header>/)[0];
  assert.equal((html.match(/href="\/navigation-refinement\.css\?/g)||[]).length,1,`${file}: one shared unlayered navigation stylesheet`);
  assert.equal((html.match(/href="\/footer-brand\.css\?/g)||[]).length,1,`${file}: one shared unlayered footer stylesheet`);

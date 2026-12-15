@@ -58,6 +58,10 @@ module.exports=function renderTopics(page,data,serviceSlugs,sectorSlugs){
     const [, slug, zh, en] = x.areaLink;
     items.push(`<a href="/areas/melbourne/${slug}/" data-local-page data-zh="${esc(zh)} ↗" data-en="${esc(en)} ↗">${esc(zh)} ↗</a>`);
    }
+   if (x.guideLink?.[0] === i) {
+    const [, route, zh, en] = x.guideLink;
+    items.push(`<a href="${route}" data-local-page>${dual('span',zh+' ↗',en+' ↗')}</a>`);
+   }
    return items.length ? `<div class="${cls}">${items.join('')}</div>` : '';
   };
   const body=sectorDetail(x,serviceLinks);

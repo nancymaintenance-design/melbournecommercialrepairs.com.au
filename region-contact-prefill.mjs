@@ -3,7 +3,8 @@ const form=document.querySelector('#contact-enquiry-form');
 if(form){
  const data=await (await fetch('/vendor/ellis-regions-v2/data/region-pages.json')).json();
  const lang=()=>document.documentElement.lang.startsWith('en')?'en':'zh';
- const context=readContactContext(location.search,{data,lang:lang()});
+ const params=window.EllisLocaleUI.contactContext(new URL(location.href));
+ const context=readContactContext(params.toString(),{data,lang:lang()});
  const address=form.elements.namedItem('address'),service=form.elements.namedItem('service');
  let area=form.elements.namedItem('area');
  if(!area){area=document.createElement('input');area.type='hidden';area.name='area';form.append(area);}

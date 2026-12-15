@@ -1,7 +1,28 @@
 /* Keep bilingual links, metadata and accessibility labels in sync. */
 (() => {
  const businessKeys=['service','area','topic'];
+ const contactKeys=['area','service'];
+ const contactFormAnchor='contact-enquiry-form';
+ function contactContext(url){
+  const [anchor,fragment='']=url.hash.slice(1).split('?');
+  const fragmentParams=new URLSearchParams(anchor==='enquiry'||anchor===contactFormAnchor?fragment:'');
+  const context=new URLSearchParams();
+  for(const key of contactKeys){
+   const value=url.searchParams.get(key)??fragmentParams.get(key);
+   if(value)context.set(key,value);
+  }
+  return context;
+ }
+ function moveContactContextToFragment(url){
+  if(!contactKeys.some(key=>url.searchParams.has(key)))return;
+  const context=contactContext(url);
+  for(const key of contactKeys)url.searchParams.delete(key);
+  if(!context.size)return;
+  const anchor=url.hash.slice(1).split('?')[0]||(context.has('area')?contactFormAnchor:'enquiry');
+  url.hash=anchor+'?'+context.toString();
+ }
  function localizeUrl(url,lang){
+  if(url.pathname==='/contact/')moveContactContextToFragment(url);
   const params=url.searchParams;
   const ordered=new URLSearchParams({lang});
   for(const key of businessKeys)for(const value of params.getAll(key))ordered.append(key,value);
@@ -9,7 +30,7 @@
   url.search=ordered.toString();
   return url;
  }
- if(typeof module!=='undefined'&&module.exports){module.exports={localizeUrl};return;}
+ if(typeof module!=='undefined'&&module.exports){module.exports={localizeUrl,contactContext,moveContactContextToFragment};return;}
  const language=()=>document.documentElement.lang.startsWith('en')?'en':'zh';
  const pageMeta=JSON.parse(document.getElementById('page-meta')?.textContent||'{}');
  const urlLanguage=()=>new URLSearchParams(location.search).getAll('lang').findLast(value=>value==='en'||value==='zh')||'en';
@@ -59,7 +80,7 @@
   for(const attr of ['aria-label','alt','title'])for(const node of document.querySelectorAll(`[data-${attr}-zh][data-${attr}-en]`))node.setAttribute(attr,node.getAttribute(`data-${attr}-${lang}`));
   syncMenu();
  };
- window.EllisLocaleUI={apply,localizeUrl,syncMenu,syncUrl,syncSwitch,urlLanguage,isLanguageClick};
+ window.EllisLocaleUI={apply,localizeUrl,contactContext,syncMenu,syncUrl,syncSwitch,urlLanguage,isLanguageClick};
  window.addEventListener('hashchange',syncSwitch);
  document.querySelector('a[data-language-switch]')?.addEventListener('keydown',event=>{
   if(event.key!==' '||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;

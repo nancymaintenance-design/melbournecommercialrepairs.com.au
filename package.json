@@ -12,6 +12,7 @@
     "test:compact": "node tests/compact-inner-pages.cjs",
     "test:regions": "node tests/region-v2-integration.mjs",
     "test:navigation": "node tests/navigation-locale.cjs",
+    "test:crawl": "node tests/url-normalization.cjs && node tests/breadcrumbs.cjs && node tests/crawl-optimization.cjs",
     "test:enquiry": "node tests/enquiry-api.cjs",
     "test:services": "node tests/service-reference.cjs"
   },

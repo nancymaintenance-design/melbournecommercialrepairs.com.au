@@ -28,6 +28,12 @@ The build updates HTML in the repository root and route directories. Serve the r
 
 Run the build after changing templates, content, navigation or business details. Commit the generated HTML alongside its source.
 
+After a verified release, record the date of substantive page changes in the sitemap with
+`node build-search.cjs --lastmod=YYYY-MM-DD --route=/services/example/` from the built site.
+Repeat `--route` for each affected path. Both language versions use the recorded date.
+An ordinary build retains the previously recorded dates.
+Run `npm run test:crawl` after building to check the sitemap, contact URL redirects, bilingual links and breadcrumbs.
+
 ## Current delivery status
 
 - The site is a local candidate. Uploading to GitHub does not establish a production deployment.
