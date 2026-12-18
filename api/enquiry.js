@@ -96,7 +96,7 @@ function createHandler({ env = process.env, fetch: send = globalThis.fetch } = {
     };
     const idempotency = createHash('sha256').update(JSON.stringify({ ...mail, requestId: data.requestId })).digest('hex');
     try {
-      const response = await sendMail(mail, `ellis-enquiry/${idempotency}`, 15000);
+      const response = await sendMail({ ...mail, tags: resendLeadTags(req.headers, data.requestId) }, `ellis-enquiry/${idempotency}`, 15000);
       if (!response.ok) return reply(502, 'email_send_failed');
       const result = await response.json();
       if (!result.id) return reply(502, 'email_send_failed');
@@ -118,3 +118,25 @@ function createHandler({ env = process.env, fetch: send = globalThis.fetch } = {
 }
 module.exports = createHandler();
 module.exports.createHandler = createHandler;
+
+// Keep attribution on the Resend request, separate from the visible message.
+function resendLeadTags(headers, reference) {
+  const read = (name) => {
+    if (!headers) return '';
+    if (typeof globalThis.Headers !== 'undefined' && headers instanceof globalThis.Headers) return headers.get(name) || '';
+    const value = headers[name];
+    return typeof value === 'string' ? value : '';
+  };
+  const label = (value) => typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,69}$/i.test(value)
+    && !/\d{7}/.test(value) ? value.toLowerCase() : 'unknown';
+
+  const tags = [
+    { name: 'lead_site', value: 'melbournecommercialrepairs-com-au' },
+    { name: 'lead_source', value: label(read('x-enquiry-source')) },
+    { name: 'lead_medium', value: label(read('x-enquiry-medium')) }
+  ];
+  if (typeof reference === 'string' && /^[a-z0-9_-]{8,80}$/i.test(reference)) {
+    tags.push({ name: 'lead_id', value: reference });
+  }
+  return tags;
+}

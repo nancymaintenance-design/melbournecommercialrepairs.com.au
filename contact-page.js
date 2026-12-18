@@ -122,7 +122,7 @@
         for (const file of selectedPhotos) converted.push(await preparePhoto(file));
         preparedPhotos = converted;
       }
-      const response = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...values, language: language(), requestId, photos: preparedPhotos }), signal: AbortSignal.timeout(25000) });
+      const response = await fetch(form.action, { method: 'POST', headers: { ...(window.enquiryAttributionHeaders?.() || {}), 'Content-Type': 'application/json' }, body: JSON.stringify({ ...values, language: language(), requestId, photos: preparedPhotos }), signal: AbortSignal.timeout(25000) });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.ok !== true) {
         showStatus(response.status === 429 ? 'rate' : response.status === 400 ? 'fields' : 'failed'); return;
