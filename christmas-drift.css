@@ -1,0 +1,57 @@
+/* Keep seasonal decoration outside the page layout and below the site header. */
+.christmas-drift {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  user-select: none;
+}
+
+.christmas-drift__particle {
+  position: absolute;
+  top: -40px;
+  left: var(--drift-mobile-x, var(--drift-x));
+  font: var(--drift-size)/1.2 system-ui, sans-serif;
+  opacity: .78;
+  animation: christmas-drift-fall var(--drift-duration) var(--drift-delay) linear infinite;
+}
+
+.christmas-drift__particle--spark {
+  color: #dcf4ff;
+  opacity: .82;
+  text-shadow: 0 0 4px #173872c4, 0 1px 2px #0e1c4a9e;
+}
+
+@keyframes christmas-drift-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(-12deg); }
+  50% { transform: translate3d(var(--drift-mobile-distance, var(--drift-distance)), calc(50vh + 20px), 0) rotate(13deg); }
+  100% { transform: translate3d(0, calc(100vh + 80px), 0) rotate(-10deg); }
+}
+
+@media (max-width: 640px) {
+  .christmas-drift__particle {
+    font-size: calc(var(--drift-size) * .85);
+  }
+
+  .christmas-drift__particle:nth-child(2) {
+    --drift-mobile-x: 92%;
+    --drift-mobile-distance: -12px;
+  }
+
+  .christmas-drift__particle:nth-child(5) {
+    --drift-mobile-x: 2%;
+    --drift-mobile-distance: -6px;
+  }
+
+  .christmas-drift__particle:nth-child(n+9) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .christmas-drift {
+    display: none;
+  }
+}
