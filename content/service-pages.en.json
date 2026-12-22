@@ -1,7 +1,8 @@
 [
   {
     "title": "Commercial Building Maintenance and Everyday Repairs",
-    "heroCopy": "We repair doors and hardware, walls, ceilings and commercial floors across Melbourne. Tell us which rooms are affected and which routes need to stay open so we can scope the work by area.",
+    "heroCopy": "We repair doors and hardware, walls, ceilings and floors in Melbourne offices, shops and shared commercial areas. We can scope a one-off repair or include building work in a planned maintenance programme. Tell us which rooms are affected and which routes need to stay open, so we can confirm what work can be done in each area.",
+    "metaDescription": "Commercial building repairs in Melbourne for offices, shops and shared areas. Discuss one-off repairs, planned maintenance or work during a planned closure.",
     "problems": [
       {
         "id": "building-maintenance-01",
@@ -71,22 +72,22 @@
       {
         "number": "1",
         "title": "Inspect the site",
-        "body": "We assess damage, dimensions and access conditions."
+        "body": "We inspect the damage and affected rooms, check measurements and confirm which areas we can access. We note any routes that need to stay open."
       },
       {
         "number": "2",
         "title": "Agree on the scope",
-        "body": "We list local repairs, replacement parts and finish reinstatement separately. The scope identifies any work that needs further investigation, such as recurring ceiling stains or movement at a floor joint."
+        "body": "We itemise local repairs, replacement parts and finish reinstatement in the quote. We list any further checks separately, such as investigating recurring ceiling stains or movement at a floor joint."
       },
       {
         "number": "3",
         "title": "Carry out the work in stages",
-        "body": "We schedule protection, repairs and finishing by work zone around site access and trading hours."
+        "body": "We confirm keys or access passes, permitted work hours and routes that must stay open. If the property will close, we check the proposed closure and reopening dates before agreeing how to stage protection, repairs and finishing."
       },
       {
         "number": "4",
         "title": "Check the work and hand over",
-        "body": "At handover we record which doors latch, which surfaces have been reinstated and which zones can reopen. We flag unresolved moisture or movement for follow-up."
+        "body": "At handover we record the areas completed, checks needed before reopening and any work still outstanding. We flag unresolved moisture or movement for follow-up."
       }
     ],
     "gallery": {
@@ -121,12 +122,17 @@
         "answer": "We separate the roof, plumbing or HVAC leak work from ceiling reinstatement, schedule the jobs in order and hand over a record of the areas restored."
       },
       {
-        "question": "Can you schedule repairs around our business hours?",
-        "answer": "We quote floor repairs around the affected area, substrate condition, equipment access and available downtime. For staged work, we agree on work zones and when each can reopen."
+        "question": "Can you carry out repairs while the property is open?",
+        "answer": "We check which rooms and access routes need to stay in use. We then agree which tasks can be carried out in separate work areas and which need a quieter time or temporary closure. We confirm access, how the area will be protected and what needs checking before it can reopen."
+      },
+      {
+        "question": "Can commercial property repairs be arranged during a planned holiday closure?",
+        "answer": "We can assess whether the repairs fit within your proposed closure. Share your planned closure and reopening dates, site access requirements and the areas affected. After reviewing the site, we’ll confirm the scope, quote and any handover checks needed before reopening. We’ll agree the work dates once the scope and availability are confirmed."
       }
     ],
     "handoverIntro": "We record what was repaired and checked in each work zone, and which areas are ready to reopen.",
-    "accessIntro": "We check affected doors, floors and access routes, then schedule repairs around trading and equipment movements."
+    "accessIntro": "We check affected doors, floors and access routes, then schedule repairs around trading and equipment movements.",
+    "enquiryHint": "Include the property type, affected rooms or areas, your proposed closure and reopening dates, and any access restrictions. Attach photos if available."
   },
   {
     "title": "Roofing, Waterproofing & Building Repairs",

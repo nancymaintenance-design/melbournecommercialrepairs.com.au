@@ -27,9 +27,10 @@ module.exports=function renderTopics(page,data,serviceSlugs,sectorSlugs){
  for(const x of records){
   if(x.isService){
    const serviceUI=require('./service-ui.cjs'),s=serviceUI.pack.services[x.index],en=require('./service-pages.en.json')[x.index];
+   const descriptionZh=s.metaDescription||s.heroCopy,descriptionEn=en.metaDescription||en.heroCopy;
    const schema={'@context':'https://schema.org','@type':'Service',name:s.EnglishH1,serviceType:en.title,description:en.heroCopy,provider:{'@id':'/#ellis-organization'},areaServed:{'@type':'City',name:'Melbourne'}};
    const notes=serviceNotes(s.slug);
-   page(x.route,s.ChineseH1,s.EnglishH1,serviceUI.section(x.index,x,records)+notes,'',{topic:x,serviceReference:true,titleZh:s.ChineseH1+' | Ellis Services Group',titleEn:s.EnglishH1+' | Ellis Services Group',descriptionZh:s.heroCopy,descriptionEn:en.heroCopy,extraHead:`${notes?'<link rel="stylesheet" href="/technical-notes.css">':''}${s.slug==='plumbing-drainage-gas'?'<link rel="stylesheet" href="/plumbing-gallery.css">':''}<script src="/service-reference.js" defer></script><script type="application/ld+json">${json(schema)}</script>`});
+   page(x.route,s.ChineseH1,s.EnglishH1,serviceUI.section(x.index,x,records)+notes,'',{topic:x,serviceReference:true,titleZh:s.ChineseH1+' | Ellis Services Group',titleEn:s.EnglishH1+' | Ellis Services Group',descriptionZh,descriptionEn,extraHead:`${notes?'<link rel="stylesheet" href="/technical-notes.css">':''}${s.slug==='plumbing-drainage-gas'?'<link rel="stylesheet" href="/plumbing-gallery.css">':''}<script src="/service-reference.js" defer></script><script type="application/ld+json">${json(schema)}</script>`});
    continue;
   }
   const faq=`<section class="topic-faq" id="questions" data-entrance>${dual('p','项目常见问题','PROJECT QUESTIONS','eyebrow')}${dual('h2',x.label[0]+'常见问题',x.label[1]+' FAQs')}<div class="topic-faq-list">${x.faqs.map(f=>`<details><summary>${dual('span',f.qZh,f.qEn)}<span class="faq-symbol" aria-hidden="true">+</span></summary>${dual('p',f.zh,f.en)}</details>`).join('')}</div></section>`;
@@ -58,8 +59,8 @@ module.exports=function renderTopics(page,data,serviceSlugs,sectorSlugs){
     const [, slug, zh, en] = x.areaLink;
     items.push(`<a href="/areas/melbourne/${slug}/" data-local-page data-zh="${esc(zh)} ↗" data-en="${esc(en)} ↗">${esc(zh)} ↗</a>`);
    }
-   if (x.guideLink?.[0] === i) {
-    const [, route, zh, en] = x.guideLink;
+   for (const [chapter, route, zh, en] of x.guideLinks || []) {
+    if (chapter !== i) continue;
     items.push(`<a href="${route}" data-local-page>${dual('span',zh+' ↗',en+' ↗')}</a>`);
    }
    return items.length ? `<div class="${cls}">${items.join('')}</div>` : '';

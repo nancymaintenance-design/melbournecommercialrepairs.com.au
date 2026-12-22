@@ -72,8 +72,8 @@
     "date": "2026-11-25"
   },
   "/insights/commercial-repair-scope-and-budget/": {
-    "hash": "d7552406e40a00dcd388efe6dfd64f4747a8bbe029c3842eda52f53e21aa7655",
-    "date": "2026-12-07"
+    "hash": "9a60d863c2c32c70aa4ac1236c5a631f603f2b2af872a69f2f749f72cc9e48e6",
+    "date": "2026-12-22"
   },
   "/insights/commercial-storm-make-safe/": {
     "hash": "176e9b5846d5a252e6f28b9319153453ef96b8b876962dbd62b93ef70f8e5c59",
@@ -212,20 +212,20 @@
     "date": "2026-12-09"
   },
   "/sectors/offices/": {
-    "hash": "5b51bcd729ebb06bef3b431564433d712be05f3f7f274f3115fa0331b0429206",
-    "date": "2026-12-15"
+    "hash": "bedb70440bf4d970d8a0ef9db31e894f4ba077b11136fc41083ff51affb47163",
+    "date": "2026-12-22"
   },
   "/sectors/retail-shopping-centres/": {
-    "hash": "35f94b156503c4a988ddaf535482b906a13c57c0bfdc39caf03be4644f6cc471",
-    "date": "2026-12-07"
+    "hash": "4158a60185ffb25f56e764e6709cc5a524be533029dc2ea1f366173636becc60",
+    "date": "2026-12-22"
   },
   "/sectors/warehouses-logistics/": {
     "hash": "14a09abe36e842d6839da5b21496bb0c0da3b12d6e462e20b443bceb4e17bf15",
     "date": "2026-12-09"
   },
   "/services/building-maintenance/": {
-    "hash": "cc371f4063d5824807fbc74a7c58e76349717b5e3fad2ec056d7f21fd7e59a51",
-    "date": "2026-12-15"
+    "hash": "ea5989a40982dd35b8e1df3285f199983644196c121922a7fa42dfa88330afc8",
+    "date": "2026-12-22"
   },
   "/services/car-parks-external-works/": {
     "hash": "e4252cf623516cf8da57afb17971b57ed8d8e4c6688cd992ef529f47ed0d204f",

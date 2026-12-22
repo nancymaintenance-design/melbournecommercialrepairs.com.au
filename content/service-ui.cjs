@@ -96,7 +96,9 @@ exports.section=function(index,topic,records){
   ? `<a href="/areas/melbourne/north-west/" data-local-page>${dual('span','墨尔本西北区仓库屋面维修','Warehouse roof repairs in North West Melbourne')}<span aria-hidden="true">↗</span></a>`
   : '';
  const related=`<section class="su-related" data-su-reveal>${dual('h2','相关服务与商业场景','Related services and property types')}<div>${[...topic.related,...(topic.sectors||[])].map(id=>{const r=byId[id];return `<a href="/${r.route}/">${dual('span',r.label[0],r.label[1])}<span aria-hidden="true">↗</span></a>`}).join('')}${regionGuide}</div></section>`;
- const compact=`<section class="su-contact" data-su-reveal><div>${dual('h2','把现场需求告诉我们。','Tell us what your site needs.')}${dual('p',s.title+'，从明确现场范围开始。',en.title+' starts with a clear site scope.')}</div>${cta(s,'填写项目需求','Share your project requirements')}</section>`;
+ const hintZh=s.enquiryHint||s.title+'，从明确现场范围开始。';
+ const hintEn=en.enquiryHint||en.title+' starts with a clear site scope.';
+ const compact=`<section class="su-contact" data-su-reveal><div>${dual('h2','把现场需求告诉我们。','Tell us what your site needs.')}${dual('p',hintZh,hintEn)}</div>${cta(s,'填写项目需求','Share your project requirements')}</section>`;
  return `<div class="service-ui su-page-${a.mode}" data-service-reference="${s.slug}">${hero}${nav}<div class="su-content">${problems}${specialist(s,en,a)}${workflow}${gallery(s,en,a)}${handover}${faq}${related}${compact}</div></div>`;
 };
 exports.pack=pack;exports.assets=assets;

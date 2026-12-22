@@ -2,7 +2,10 @@ module.exports={
 I01:{keyword:'office maintenance Melbourne',h1Zh:'墨尔本办公室及写字楼维修与维护',
  h2En:{0:'Reactive Repairs in Occupied Offices',3:'Planned Office Maintenance'},
  flooringLink:[0,'办公室地面与建筑维修','Office floor and building repairs'],
- guideLink:[3,'/insights/maintenance-plan/','物业维护计划与设备台账','Maintenance plans and asset registers'],
+ guideLinks:[
+  [3,'/insights/maintenance-plan/','物业维护计划与设备台账','Maintenance plans and asset registers'],
+  [3,'/services/building-maintenance/#workflow','建筑维修的进场与交接流程','Site access and handover for building repairs']
+ ],
  intro:['我们为墨尔本的办公室和写字楼提供计划维护和单次维修，涵盖接待区、会议室、茶水间、洗手间和共用空间。我们按照楼层、租户办公时间和通行要求安排工种。','We provide planned office building maintenance and one-off repairs across Melbourne, including reception areas, meeting rooms and shared amenities. We schedule trades by floor and around tenant access and office hours.'],
  cta:{title:['把现场需求告诉我们','Tell us what your site needs'],intro:['请提供地址、受影响的楼层或房间、故障描述及可用照片，并注明可施工时段、门禁要求和现场联系人。','Share the address, affected floor or room, a brief fault description and photos if available. Include your preferred work window, access requirements and site contact.'],button:['开始项目咨询 ↗','Discuss your project ↗']},
  sections:[
@@ -17,6 +20,7 @@ I01:{keyword:'office maintenance Melbourne',h1Zh:'墨尔本办公室及写字楼
  ],related:['S01','S03','S04','S05','S10','S12']},
 I02:{keyword:'shopping centre maintenance Melbourne',h1Zh:'墨尔本零售店铺与购物中心维护',
  flooringLink:[0,'商铺地面与建筑维修','Shop floor and building repairs'],
+ guideLinks:[[3,'/services/building-maintenance/#questions','店铺停业期间如何安排维修','Arranging repairs during a shop closure']],
  subsections:{0:[['店铺照明、空调与开闭店窗口','Retail Lighting, Air Conditioning and Trading Windows','我们将展示照明故障与店内空调温控问题对应到销售区、试衣或收银区域，核对灯具、控制和服务设备位置。检查与维修按中心入场、开店准备及闭店窗口安排，并提前说明需要停用的设施和影响的顾客通道。','We relate display-lighting faults and air-conditioning control issues to sales, fitting or checkout areas, reviewing fitting, control and plant locations. We arrange checks and repairs around centre access, opening preparations and closing windows, identifying service interruptions and affected customer routes beforehand.']]},
  intro:['我们为墨尔本的商铺和购物中心提供店内维修、入口维护、标识更新和共用设施维修。我们与商场管理方协调，按营业时间和顾客通行要求安排施工。','We maintain shops and shopping centres across Melbourne, covering tenancy repairs, entrances, signage and shared facilities. We work with centre management to plan repairs around trading hours and customer access.'],
  sections:[
