@@ -16,7 +16,8 @@ for(const [i,s] of pack.services.entries()){
  assert.equal(ids.length,new Set(ids).size,s.slug+': unique control and panel IDs');
  for(const [,target] of html.matchAll(/role="tab"[^>]*aria-controls="([^\"]+)"/g))assert(ids.includes(target),s.slug+': tab has its real associated panel '+target);
  for(const p of s.problems)for(const value of [p.label,...Object.values(p.solution)])assert(html.includes(value.replaceAll('&','&amp;').replaceAll('"','&quot;')),s.slug+': complete supplied issue copy');
- assert.equal(s.faq.length,s.slug==='building-maintenance'?5:4,s.slug+': approved FAQ count');
+ const expectedFaqCount=['building-maintenance','plumbing-drainage-gas'].includes(s.slug)?5:4;
+ assert.equal(s.faq.length,expectedFaqCount,s.slug+': approved FAQ count');
  assert.equal(en[i].faq.length,s.faq.length,s.slug+': matching English and Chinese FAQ counts');
  assert.equal(s.workflow.length,4);assert.equal(en[i].problems.length,4);
  for(const id of ['problems','solutions','workflow','gallery','questions'])assert(html.includes(`id="${id}"`));

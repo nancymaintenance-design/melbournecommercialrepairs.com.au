@@ -253,7 +253,8 @@
       },
       {
         "question": "Can you repair a box gutter and its downpipes together?",
-        "answer": "Yes. We inspect box gutters, rainheads, overflow outlets and downpipes together. If overflow returns after clearing, we check ponding, joints and the outlet path."
+        "answer": "Yes. We inspect box gutters, rainheads, overflow outlets and downpipes together. If overflow returns after clearing, we check ponding, joints and the outlet path to see whether the downstream stormwater line needs further investigation.",
+        "linkLabel": "Investigating downstream stormwater backups"
       },
       {
         "question": "Can you repair the damaged ceiling as well as the roof?",
@@ -462,7 +463,37 @@
           "title": "Gas‑Related Work",
           "body": "We confirm which connections need attention and what to repair or upgrade after checking the equipment and site."
         }
-      ]
+      ],
+      "explanations": [
+        {
+          "title": "Leaks at water supply pipes and connections",
+          "symptom": "Drips, water marks or damp areas appear under a sink, around a valve or near a pipe joint.",
+          "inspection": "We trace the water marks to the supply pipe, valve or fixture connection and note when the leak appears, the outlets affected and where we can access the connection.",
+          "handover": "We itemise what needs repair or replacement, agree on the outlets affected and timing with the site contact, then recheck the connection and operation."
+        },
+        {
+          "title": "Commercial Stormwater Blockages and Backups",
+          "symptom": "Water backs up at the base of a downpipe or an outdoor stormwater inlet in heavy rain, or a gutter keeps overflowing after clearing.",
+          "inspection": "We note where water first backed up and what has already been cleared. We check the downpipe connection, stormwater inlet and connected downstream line. We assess slow indoor fixtures on their own drainage system.",
+          "handover": "We identify the restricted section, scope clearing, local repairs or further investigation, and record completion checks and locations that need follow-up."
+        },
+        {
+          "title": "Commercial hot water equipment and supply faults",
+          "symptom": "A kitchenette or shared amenity loses hot water, has an inconsistent supply, or shows water around the unit.",
+          "inspection": "We check which outlets are affected, the unit’s condition and its inlet and outlet connections. We also ask whether the fault occurs at peak use or persists throughout the day.",
+          "handover": "We use the equipment condition, demand and site connections to scope repair or replacement, agree a work window and check the restored supply."
+        },
+        {
+          "title": "Gas equipment and connection scope",
+          "symptom": "The property manager needs to arrange a gas equipment connection, repair or upgrade and identify which equipment and areas are affected.",
+          "inspection": "We confirm the equipment, connection locations and access requirements, including what the site needs for equipment downtime and handover.",
+          "handover": "We coordinate the appropriate trade for the agreed scope and record the connection, repair or replacement work and the checks agreed for handover."
+        }
+      ],
+      "stormwater": {
+        "report": "When you get in touch, tell us where water first backed up, what the rain was like and what has already been cleared.",
+        "roofLink": "Roof leaks, gutters and downpipe repairs"
+      }
     },
     "workflow": [
       {
@@ -520,6 +551,10 @@
       {
         "question": "Can you coordinate plumbing, drainage and equipment upgrades?",
         "answer": "Yes. We look at how the systems connect and schedule the work around how you use the site."
+      },
+      {
+        "question": "Why does water still back up in heavy rain after the gutter has been cleared?",
+        "answer": "We follow the drainage path through the downpipe connection, the ground-level stormwater inlet and the downstream line, checking where water backed up first. Once we locate the restriction, we outline what needs clearing, repair or further investigation."
       }
     ]
   },

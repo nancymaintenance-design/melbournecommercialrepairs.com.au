@@ -16,6 +16,14 @@
   if(scope==='specialist')root.querySelectorAll('[data-specialist-scope]').forEach(note=>note.hidden=Number(note.dataset.specialistScope)!==index);
   if(focus)group.tabs[index].focus();
  }
+ const specialistAnchor=root.querySelector('[data-specialist-anchor]');
+ if(specialistAnchor){
+  const selectAnchor=()=>{
+   if(location.hash==='#'+specialistAnchor.id)select('specialist',Number(specialistAnchor.dataset.specialistAnchor));
+  };
+  selectAnchor();
+  window.addEventListener('hashchange',selectAnchor);
+ }
  root.addEventListener('click',e=>{
   const tab=e.target.closest('[data-select]');if(tab){select(tab.dataset.select,Number(tab.dataset.index));return;}
   const step=e.target.closest('[data-specialist-step]');if(step){const group=groups.get('specialist');if(group){const current=group.tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');select('specialist',(current+Number(step.dataset.specialistStep)+group.tabs.length)%group.tabs.length);root.querySelector('.su-craft-panels [role=tabpanel]:not([hidden]) [data-specialist-step="'+step.dataset.specialistStep+'"]').focus()}return;}

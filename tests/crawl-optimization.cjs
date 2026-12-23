@@ -11,7 +11,11 @@ const elements = node => [node, ...(node.childNodes || []).flatMap(elements)];
 const content = node => node.nodeName === '#text' ? node.value : (node.childNodes || []).map(content).join('');
 const hasClass = (node, name) => attribute(node, 'class')?.split(/\s+/).includes(name);
 
+const stormwaterPath = '/services/plumbing-drainage-gas/';
+const roofPath = '/services/roofing-waterproofing/';
 const links = [
+  [roofPath, node => attribute(node, 'id') === 'questions', stormwaterPath, '#stormwater-backup'],
+  [stormwaterPath, node => attribute(node, 'id') === 'stormwater-backup', roofPath, '#solutions'],
   ['/services/', node => hasClass(node, 'directory-intro'), '/services/building-maintenance/'],
   ['/areas/melbourne/north-east/', node => hasClass(node, 'rr-coverage-body'), '/services/building-maintenance/'],
   ['/areas/melbourne/north-west/', node => hasClass(node, 'rr-coverage-body'), '/services/building-maintenance/'],
@@ -20,16 +24,22 @@ const links = [
 ];
 
 for (const language of ['en', 'zh']) {
-  for (const [route, scope, target] of links) {
+  for (const [route, scope, target, hash = ''] of links) {
     const file = path.join(language === 'en' ? '_ellisl10n' : '', route, 'index.html');
     const main = elements(parse(read(file))).find(node => node.tagName === 'main');
     assert(main, 'Missing main content for ' + route);
     const region = elements(main).find(scope);
     assert(region, 'Missing existing link container for ' + route);
     const link = elements(region).find(node => node.tagName === 'a' &&
-      attribute(node, 'href') === target + '?lang=' + language);
+      attribute(node, 'href') === target + '?lang=' + language + hash);
     assert(link && content(link).trim(), route + ' requires a contextual link to ' + target + ' in ' + language);
   }
+  const plumbing = parse(read(path.join(language === 'en' ? '_ellisl10n' : '', stormwaterPath, 'index.html')));
+  const stormwater = elements(plumbing).find(node => attribute(node, 'id') === 'stormwater-backup');
+  const explanations = elements(stormwater).filter(node => attribute(node, 'data-specialist-scope') !== undefined);
+  assert.deepEqual(explanations.map(node => attribute(node, 'data-specialist-scope')), ['0','1','2','3']);
+  assert.deepEqual(explanations.filter(node => attribute(node, 'hidden') === undefined)
+    .map(node => attribute(node, 'data-specialist-scope')), ['1'], 'The linked drainage explanation is visible by default');
   const service = read(path.join(language === 'en' ? '_ellisl10n' : '', 'services/building-maintenance/index.html'));
   const guide = elements(parse(service)).find(node => hasClass(node, 'su-illustration-label'));
   assert.match(content(guide), language === 'en' ? /Illustrative example/ : /维修场景示意/);
