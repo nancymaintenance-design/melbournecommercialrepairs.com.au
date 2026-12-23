@@ -1,7 +1,7 @@
 [
   {
     "title": "Commercial Building Maintenance and Everyday Repairs",
-    "heroCopy": "We repair doors and hardware, walls, ceilings and floors in Melbourne offices, shops and shared commercial areas. We can scope a one-off repair or include building work in a planned maintenance programme. Tell us which rooms are affected and which routes need to stay open, so we can confirm what work can be done in each area.",
+    "heroCopy": "We carry out commercial building repairs across Melbourne, from doors and hardware to walls, ceilings and floors in offices, shops and shared areas. We handle one-off faults and building work planned as part of ongoing maintenance. Tell us which rooms are affected, which routes must stay open and when we can access the work area.",
     "metaDescription": "Commercial building repairs in Melbourne for offices, shops and shared areas. Discuss one-off repairs, planned maintenance or work during a planned closure.",
     "problems": [
       {
@@ -87,7 +87,7 @@
       {
         "number": "4",
         "title": "Check the work and hand over",
-        "body": "At handover we record the areas completed, checks needed before reopening and any work still outstanding. We flag unresolved moisture or movement for follow-up."
+        "body": "Before handing each area back, we check the repaired item against the agreed scope. For doors, we check that they swing freely and latch. For wall and floor repairs, we check the repaired edges and transitions. We record any restrictions on reopening and outstanding follow-up."
       }
     ],
     "gallery": {
@@ -100,13 +100,13 @@
         "After: the finish and skirting from the same angle",
         "Inspection: details near door and cabinet"
       ],
-      "label": "Illustrative example: wall and skirting repairs beside a doorway",
+      "label": "Illustrative example: repair sequence for wall and skirting damage beside a doorway",
       "status": "illustrative-until-real-project-assets-added"
     },
     "handover": [
-      "Completed project checklist",
-      "Process and finished photos",
-      "Door, wall, ceiling and floor repairs, plus any items requiring follow-up"
+      "Agreed repairs completed, listed by room or work area",
+      "Checks for the repaired item before the area returns to use",
+      "Outstanding items, access restrictions or further checks"
     ],
     "faq": [
       {
@@ -130,7 +130,7 @@
         "answer": "We can assess whether the repairs fit within your proposed closure. Share your planned closure and reopening dates, site access requirements and the areas affected. After reviewing the site, we’ll confirm the scope, quote and any handover checks needed before reopening. We’ll agree the work dates once the scope and availability are confirmed."
       }
     ],
-    "handoverIntro": "We record what was repaired and checked in each work zone, and which areas are ready to reopen.",
+    "handoverIntro": "We identify what was repaired, what we checked and which areas can return to use. We list any further checks or restrictions with the area they affect.",
     "accessIntro": "We check affected doors, floors and access routes, then schedule repairs around trading and equipment movements.",
     "enquiryHint": "Include the property type, affected rooms or areas, your proposed closure and reopening dates, and any access restrictions. Attach photos if available."
   },
