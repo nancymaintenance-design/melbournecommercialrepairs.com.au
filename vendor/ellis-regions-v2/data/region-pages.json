@@ -2006,9 +2006,9 @@
             {
               "id": "clinic-reception",
               "title": "诊所与接待空间",
-              "problem": "如果接待区的门关不严或墙面受损，先明确哪条患者通道必须保持开放。",
-              "approach": "我们先确认房间用途、工作边界与出入安排，再分项处理建筑和设备维护。",
-              "handover": "交接时记录已解决的故障、可恢复使用的房间及尚待处理的工单。",
+              "problem": "我们按必须保持开放的患者路线安排接待区门具和墙面维修。交接前检查修过的门能否顺畅开合并扣紧锁扣。",
+              "approach": "我们与诊所确认要保持开放的入口及可封闭作业区的时段，按预约安排门具或墙面维修，并单列楼宇设备故障。",
+              "handover": "我们检查修过的门能否顺畅开合并扣紧锁扣，记录可重新开放的入口或房间，以及工单上仍需跟进的问题。",
               "serviceSlugs": [
                 "building-maintenance",
                 "hvac-building-systems"
@@ -2017,14 +2017,14 @@
                 "/services/building-maintenance/",
                 "/services/hvac-building-systems/"
               ],
-              "inspection": "我们核对门具、墙面和空调故障涉及的诊室与接待通道。"
+              "inspection": "我们检查受影响入口的门扇、铰链和锁扣，确认故障涉及诊室、接待区还是共用患者通道。"
             },
             {
               "id": "community-amenities",
               "title": "教育与社区共用设施",
               "problem": "洗手间、茶水区与庭院设施需要在人员使用间隙维护。",
-              "approach": "我们确认备用洗手间、用水停用时段和学生通行路线，再分步安排修复、清理及复查。",
-              "handover": "我们说明已处理点位及后续维护观察事项。",
+              "approach": "我们确认继续开放的洗手间、学生或访客的通行路线，以及可以停水的时段，再配合上课或活动时间安排维修和清理。",
+              "handover": "交接时注明已恢复使用的设施，以及还需复查的施工区或故障。",
               "serviceSlugs": [
                 "plumbing-drainage-gas",
                 "landscaping-irrigation"
@@ -2069,7 +2069,7 @@
           "faq": [
             {
               "question": "可以在场所继续使用时维修吗？",
-              "answer": "我们会结合房间用途和公众通行划分施工区，并说明哪些空间可以继续使用，以及哪些需要暂时停用。"
+              "answer": "我们在划定施工区前，先确认哪些入口和房间必须保持开放。交接时确认哪些区域可以恢复使用，并记录仍需保留的限制。"
             },
             {
               "question": "诊所或教育场地咨询时需要提供什么？",
@@ -2106,9 +2106,9 @@
             {
               "id": "clinic-reception",
               "title": "Clinics and reception spaces",
-              "problem": "If a reception door will not latch or a wall is damaged, we first confirm which patient route must remain open.",
-              "approach": "We confirm room use, access and work limits before scheduling building and equipment work separately.",
-              "handover": "We record the faults addressed, the rooms ready to return to use and any work orders that remain open.",
+              "problem": "We repair reception doors and damaged walls around the patient route that must stay open. Before handover we check the repaired door opens and latches.",
+              "approach": "We agree with the clinic which entrance stays in use and when we can isolate the work area. We schedule door and wall repairs around appointments and list building equipment faults separately.",
+              "handover": "We check that the repaired door opens and latches, then record which entrance or room can reopen and any faults still on the work order.",
               "serviceSlugs": [
                 "building-maintenance",
                 "hvac-building-systems"
@@ -2117,14 +2117,14 @@
                 "/services/building-maintenance/",
                 "/services/hvac-building-systems/"
               ],
-              "inspection": "We check which consulting rooms and reception routes have door, wall or air conditioning faults."
+              "inspection": "We check the door leaf, hinges and strike plate at the affected entrance. We note whether the fault affects a consulting room, reception or a shared patient route."
             },
             {
               "id": "community-amenities",
               "title": "Education and community amenities",
               "problem": "Amenities, staff areas and courtyards need attention between periods of use.",
-              "approach": "We confirm which washrooms remain available, when water can be shut off and where students will pass before scheduling repairs, clean-up and checks.",
-              "handover": "We report where we worked and what to monitor during ongoing maintenance.",
+              "approach": "We confirm which washrooms stay open, where students or visitors will pass and when water can be shut off. We schedule the repairs and clean-up around classes or bookings.",
+              "handover": "We record which facilities are back in use and which work areas or faults still need a follow-up check.",
               "serviceSlugs": [
                 "plumbing-drainage-gas",
                 "landscaping-irrigation"
@@ -2169,7 +2169,7 @@
           "faq": [
             {
               "question": "Can maintenance be planned while the premises remain in use?",
-              "answer": "We plan work zones around room use and public access. We’ll explain which areas can stay open and which need to close temporarily."
+              "answer": "We agree which entrance and rooms must stay open before we set the work zone. At handover, we confirm which areas can reopen and record any remaining restrictions."
             },
             {
               "question": "What should a clinic or education site include in an enquiry?",
@@ -2331,9 +2331,9 @@
             {
               "id": "warehouse-roof",
               "title": "仓库屋面与室内保护",
-              "problem": "如果漏水发生在货架或叉车通道上方，我们先核对受影响的库存、设备和通行区域。",
-              "approach": "我们核对漏水记录、屋面进入条件和室内保护要求，再说明检查及修复范围。",
-              "handover": "交接时注明检查或修复过的屋面部位，以及仍需在降雨后复查的位置。",
+              "problem": "我们排查影响货架库存或叉车道的屋面漏水，安排下方作业区防护，并记录需在降雨后复查的位置。",
+              "approach": "我们确认屋面进场条件和下方货物的保护要求，列出需要排查的渗水位置，检查后再商定屋面维修范围。",
+              "handover": "交接时记录已检查和已修复的屋面部位，并注明哪些位置仍需在降雨后复查。",
               "serviceSlugs": [
                 "roofing-waterproofing",
                 "building-maintenance"
@@ -2342,14 +2342,14 @@
                 "/services/roofing-waterproofing/",
                 "/services/building-maintenance/"
               ],
-              "inspection": "我们把漏水下方的库存、设备和影响区域与屋面接缝及排水点对应起来。"
+              "inspection": "我们记录受影响货物或设备上方的漏水位置，再核对对应的屋面接缝和排水点。"
             },
             {
               "id": "loading-access",
               "title": "装卸区与车辆通道",
-              "problem": "路面、划线或入口设施维修可能与送货和人员通行发生重叠。",
-              "approach": "将接缝崩边、路面或入口故障定位到具体月台，结合送货时间划分施工区，并约定替代路线和重新开放的条件。",
-              "handover": "我们按区域交接完成事项和使用注意点。",
+              "problem": "我们按月台编号安排装卸区维修，并确认送货时段和必须保持开放的叉车与人员路线。",
+              "approach": "我们按月台编号定位接缝崩边、路面损坏或入口故障，确认临时停用的月台、送货改道方案，以及必须保持开放的叉车和人员通道。",
+              "handover": "交接时列明可恢复开放的装卸位，以及车辆或人员通行仍需遵守的限制。",
               "serviceSlugs": [
                 "car-parks-external-works",
                 "electrical-lighting"
@@ -2394,7 +2394,7 @@
           "faq": [
             {
               "question": "仓库不能整天关闭，可以分区维护吗？",
-              "answer": "我们会根据仓库运营和装卸时间分区施工，与现场负责人确认哪些通道需要保持开放、哪些区域可短暂停用。"
+              "answer": "我们先商定可临时关闭的月台或施工区，确认必须保持开放的送货、叉车和人员路线。交接时确认哪些装卸位可以恢复使用。"
             },
             {
               "question": "可以同时处理屋面、照明和室外场地吗？",
@@ -2431,9 +2431,9 @@
             {
               "id": "warehouse-roof",
               "title": "Warehouse roof and internal protection",
-              "problem": "If a leak is above storage racks or a forklift lane, we first identify the stock, equipment and access routes affected.",
-              "approach": "We check the leak history, roof access and indoor protection needs before setting the scope for investigation and repairs.",
-              "handover": "The handover records the roof areas inspected or repaired and any locations to recheck after rain.",
+              "problem": "We trace roof leaks that affect stock or forklift lanes, protect the area below and record any locations to recheck after rain.",
+              "approach": "We confirm roof access and protection for the stock below. We list the suspected entry points for investigation and agree on the roof repair scope after inspection.",
+              "handover": "We record which roof areas we checked, which we repaired and where a further check after rain is still needed.",
               "serviceSlugs": [
                 "roofing-waterproofing",
                 "building-maintenance"
@@ -2442,14 +2442,14 @@
                 "/services/roofing-waterproofing/",
                 "/services/building-maintenance/"
               ],
-              "inspection": "We map affected stock and equipment below a leak against roof joints and drainage points."
+              "inspection": "We record the leak location above affected stock or equipment, then check the corresponding roof joints and drainage points."
             },
             {
               "id": "loading-access",
               "title": "Loading areas and vehicle routes",
-              "problem": "Surface, marking or entrance repairs may overlap deliveries and pedestrian movement.",
-              "approach": "We mark damaged joints, pavement or entry faults by dock, plan work zones around deliveries and agree on alternative routes and reopening conditions.",
-              "handover": "We hand over completed work and note any use requirements for each area.",
+              "problem": "We plan loading-area repairs by dock number, coordinating deliveries and the forklift and pedestrian routes that need to stay open.",
+              "approach": "We locate damaged joints, pavement or entry faults by dock number. We agree which dock to take out of use, how deliveries will be redirected and which forklift and pedestrian routes must stay open.",
+              "handover": "We list the bays ready to reopen and any remaining restrictions on vehicle or pedestrian access.",
               "serviceSlugs": [
                 "car-parks-external-works",
                 "electrical-lighting"
@@ -2494,7 +2494,7 @@
           "faq": [
             {
               "question": "Can warehouse maintenance be staged without closing the entire site?",
-              "answer": "We can stage warehouse maintenance around operating and loading hours. We agree with your site contact on which routes need to stay open and which areas can close temporarily."
+              "answer": "We agree which dock or work zone can close temporarily and confirm the delivery, forklift and pedestrian routes that must stay open. At handover we confirm which bays can return to use."
             },
             {
               "question": "Can roofing, lighting and external works be discussed together?",
